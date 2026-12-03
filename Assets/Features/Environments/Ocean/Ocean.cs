@@ -41,6 +41,12 @@ namespace NoMoreFishAndChips.Environments
 
         public const float SetCurrentDuration = 2.5f;
 
+        public const int GridResolution = 2;
+        public static readonly Vector2 GridOffset = Vector2.one * 0.5f;
+
+        float IPathFindable.PathResolution => GridResolution;
+        Vector2 IPathFindable.PathOffset => GridOffset;
+
         bool IPathFindable.IsTraversable(Vector2Int cell)
         {
             Vector2Int tileCell = _context.Raft.Queries.StructureCellToTileCell(cell);

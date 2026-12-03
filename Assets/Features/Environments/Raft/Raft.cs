@@ -36,6 +36,11 @@ namespace NoMoreFishAndChips.Environments
         public event Action<Vector2Int, RaftTile, RaftTile> OnTileChanged;
         public event Action<Vector2Int, Structure, Structure> OnStructureChanged;
 
+        public const float TileResolution = 1;
+        public const float StructureResolution = 2;
+        public static readonly Vector2 TileOffset = Vector2.zero;
+        public static readonly Vector2 StructureOffset = Vector2.one * 0.5f;
+
         protected override void Awake()
         {
             base.Awake();
@@ -84,6 +89,9 @@ namespace NoMoreFishAndChips.Environments
              
             _entityManager.RemoveListener(this);
         }
+
+        float IPathFindable.PathResolution => StructureResolution;
+        Vector2 IPathFindable.PathOffset => StructureOffset;
 
         // The structure grid is used for pathfinding
         bool IPathFindable.IsTraversable(Vector2Int structureCell)

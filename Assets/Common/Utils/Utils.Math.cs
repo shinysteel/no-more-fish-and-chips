@@ -17,6 +17,18 @@ namespace ShinyOwl.Common.Utils
         {
             public static float SquareRootOfTwo = Mathf.Sqrt(2f);
 
+            public static Vector2 WorldPositionToGridPosition(Vector3 position, float resolution, Vector2 offset)
+            {
+                return new Vector2(position.x, position.z) * resolution + offset;
+            }
+
+            public static Vector3 GridPositionToWorldPosition(Vector2 position, float resolution, Vector2 offset)
+            {
+                position -= offset;
+                position /= resolution;
+                return new Vector3(position.x, 0f, position.y);
+            }
+
             public static int EuclideanModulo(int dividend, int modulus)
             {
                 int remainder = dividend % modulus;
