@@ -16,7 +16,7 @@ namespace NoMoreFishAndChips.Entities
     {
         private StateMachine<ESharkState> _stateMachine;
 
-        private const string IsBitingBoolName = "IsBiting";
+        public const string IsBitingBoolName = "IsBiting";
 
         protected override void Awake()
         {

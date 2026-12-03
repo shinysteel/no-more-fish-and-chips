@@ -1,5 +1,6 @@
 using NoMoreFishAndChips.Environments;
 using NoMoreFishAndChips.States;
+using ShinyOwl.Common;
 using ShinyOwl.Common.Framework;
 using UnityEngine;
 
@@ -75,17 +76,74 @@ namespace NoMoreFishAndChips.Entities
         public SharkApproachState(StateMachine<ESharkState> parent, Shark shark) : base(parent, shark)
         { }
 
-        // as long as theres tiles forward, keep moving forward
-        // if close enough, go to bite state
-        // if theres no tiles forward, path find to align with the nearest raft edge
+        public override void Enter()
+        {
+            base.Enter();
+
+            _shark.CharacterNavigateLogic.StartNavigation(_context.Ocean, DetermineTargetPosition(),
+                onTrySetPath: (bool set) =>
+                {
+                    if (!set)
+                    {
+                        _shark.CharacterNavigateLogic.SetTargetPosition(DetermineTargetPosition());
+                    }
+                },
+                onPathStale: () => _shark.CharacterNavigateLogic.SetTargetPosition(DetermineTargetPosition()),
+                onDestinationReached: () => _parentStateMachine.ChangeState(ESharkState.Bite));
+        }
+
+        private Vector2 DetermineTargetPosition()
+        {
+            _context.Raft.Queries.TryGetClosestEdge(_shark.transform.position, out RaftEdge edge);
+            return _context.Raft.Queries.TileCellToStructurePosition(edge.Node.Tile.Cell + edge.Direction2d);
+        }
     }
 
     public class SharkBiteState : SharkState
     {
-        public SharkBiteState(StateMachine<ESharkState> parent, Shark shark) : base(parent, shark)
-        { }
+        private SharkBiteSettings _settings;
 
-        // idle with the bite animation for x seconds
-        // if enough time elapses, spawn hitbox and repeat
+        private RaftEdge _edge;
+
+        public SharkBiteState(StateMachine<ESharkState> parent, Shark shark) : base(parent, shark)
+        {
+            _settings = _shark.DefinitionData.BiteSettings;
+        }
+
+        public override void Enter()
+        {
+            base.Enter();
+
+            _context.Raft.Queries.TryGetClosestEdge(_shark.transform.position, out _edge);
+
+            _shark.EntityModel.Animator.SetBool(Shark.IsBitingBoolName, true);
+        }
+
+        public override void Tick()
+        {
+            base.Tick();
+
+            if (_edge.Node.Tile != null && Vector3.Distance(_shark.transform.position, _edge.Node.Tile.transform.position) <= _settings.Range)
+            {
+                Vector3 direction = (_edge.Node.Tile.transform.position - _shark.transform.position).normalized;
+
+                direction.y = 0f;
+                direction.Normalize();
+                direction = Quaternion.AngleAxis(_settings.Pitch, _shark.transform.right) * direction;
+
+                _shark.CharacterPhysicsLogic.Rotate(direction, _settings.RotateSpeed);   
+            }
+            else
+            {
+                _parentStateMachine.ChangeState(ESharkState.Approach);
+            }
+        }
+
+        public override void Exit()
+        {
+            base.Exit();
+
+            _shark.EntityModel.Animator.SetBool(Shark.IsBitingBoolName, false);
+        }
     }
 }

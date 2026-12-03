@@ -19,14 +19,17 @@ namespace ShinyOwl.Common
         {
             path = null;
 
+            int size = Mathf.CeilToInt(radius * 2f);
+
+            Vector2Int startCell = PositionToCell(startPosition, size);
+            Vector2Int endCell = PositionToCell(endPosition, size);
+
             // Reject requests that start or end in non-traversable cells
-            Vector2Int startCell = Vector2Int.RoundToInt(startPosition);
-            Vector2Int endCell = Vector2Int.RoundToInt(endPosition);
-            if (!_pathFindable.IsTraversable(startCell) || !_pathFindable.IsTraversable(endCell))
+            if (!IsTraversable(startCell, size) || !IsTraversable(endCell, size))
             {
                 return false;
             }
-
+            
             // Initial check for going from A to B
             if (CanTraverseLine(startPosition, endPosition, radius))
             {
@@ -41,7 +44,7 @@ namespace ShinyOwl.Common
             try
             {
                 // Standard A*
-                if (!TryFindShortestPath(pathCells, startCell, endCell, radius))
+                if (!TryFindShortestPath(pathCells, startCell, endCell, size))
                 {
                     return false;
                 }
@@ -50,7 +53,8 @@ namespace ShinyOwl.Common
 
                 for (int i = 1; i < pathCells.Count - 1; i++)
                 {
-                    waypoints.Add(pathCells[i]);
+                    Vector3 waypoint = CellToPosition(pathCells[i], size);
+                    waypoints.Add(waypoint);
                 }
 
                 waypoints.Add(endPosition);
@@ -67,6 +71,34 @@ namespace ShinyOwl.Common
                 ListPool<Vector2Int>.Release(pathCells);
                 ListPool<Vector2>.Release(waypoints);
             }
+        }
+
+        private Vector2Int PositionToCell(Vector2 position, int size)
+        {
+            float offset = (size - 1) * 0.5f;
+            return Vector2Int.RoundToInt(position - Vector2.one * offset);
+        }
+            
+        private Vector2 CellToPosition(Vector2Int cell, int size)
+        {
+            float offset = (size - 1) * 0.5f;
+            return cell + Vector2.one * offset;
+        }
+
+        private bool IsTraversable(Vector2Int cell, int size)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                for (int y = 0; y < size; y++)
+                {
+                    if (!_pathFindable.IsTraversable(cell + new Vector2Int(x, y )))
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            return true;
         }
 
         // Runs several distance checks to determine if the line from A to B is traversable with respect to a radius
@@ -191,7 +223,7 @@ namespace ShinyOwl.Common
         }
 
         // 8-direction A* algorithim
-        private bool TryFindShortestPath(List<Vector2Int> pathCells, Vector2Int startCell, Vector2Int endCell, float radius)
+        private bool TryFindShortestPath(List<Vector2Int> pathCells, Vector2Int startCell, Vector2Int endCell, int size)
         {
             Dictionary<Vector2Int, float> cellCosts = DictionaryPool<Vector2Int, float>.Get();
             Dictionary<Vector2Int, Vector2Int> parentCells = DictionaryPool<Vector2Int, Vector2Int>.Get();
@@ -271,7 +303,7 @@ namespace ShinyOwl.Common
                                 continue;
                             }
 
-                            if (!_pathFindable.IsTraversable(neighbour))
+                            if (!IsTraversable(neighbour, size))
                             {
                                 continue;
                             }
@@ -281,7 +313,7 @@ namespace ShinyOwl.Common
                                 Vector2Int horizontal = currentCell + new Vector2Int(direction.x, 0);
                                 Vector2Int vertical = currentCell + new Vector2Int(0, direction.y);
 
-                                if (!_pathFindable.IsTraversable(horizontal) || !_pathFindable.IsTraversable(vertical))
+                                if (!IsTraversable(horizontal, size) || !IsTraversable(vertical, size))
                                 {
                                     continue;
                                 }

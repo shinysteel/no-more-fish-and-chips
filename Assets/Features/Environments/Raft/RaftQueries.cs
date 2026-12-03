@@ -131,6 +131,11 @@ namespace NoMoreFishAndChips.Environments
         }
 
         // x -> Structure
+        public Vector2 TileCellToStructurePosition(Vector2Int cell)
+        {
+            return cell * 2;
+        }
+
         public Vector2Int TileCellToStructureCell(Vector2Int cell)
         {
             return cell * 2;
@@ -241,38 +246,51 @@ namespace NoMoreFishAndChips.Environments
             }
         }
 
-        // Finds the closest edge to a cell. Ties are resolved randomly
-        public bool TryGetClosestEdge(Vector2Int cell, out RaftEdge closestEdge)
+        // Finds the closest edge to a position
+        public bool TryGetClosestEdge(Vector3 position, out RaftEdge closestEdge)
         {
             closestEdge = null;
 
-            if (!_axes[Axis.Horizontal].Lines.TryGetValue(cell.y, out RaftLine horizontalLine) 
-                || !_axes[Axis.Vertical].Lines.TryGetValue(cell.x, out RaftLine verticalLine))
+            List<RaftEdge> edges = ListPool<RaftEdge>.Get();
+
+            try
             {
-                return false;
+                void addEdges(IEnumerable<RaftLine> lines)
+                {
+                    foreach (RaftLine line in lines)
+                    {
+                        edges.Add(line.MinEdge);
+                        edges.Add(line.MaxEdge);
+                    }
+                }
+
+                addEdges(_axes[Axis.Horizontal].Lines.Values);
+                addEdges(_axes[Axis.Vertical].Lines.Values);
+
+                if (edges.Count == 0)
+                {
+                    return false;
+                }
+
+                float closestDistance = float.MaxValue;
+
+                foreach (RaftEdge edge in edges)
+                {
+                    float distance = Vector3.Distance(position, edge.Node.Tile.transform.position);
+
+                    if (distance < closestDistance)
+                    {
+                        closestEdge = edge;
+                        closestDistance = distance;
+                    }
+                }
+
+                return true;
             }
-
-            if (horizontalLine.Nodes.Count == 0 || verticalLine.Nodes.Count == 0)
+            finally
             {
-                return false;
+                ListPool<RaftEdge>.Release(edges);
             }
-
-            RaftEdge[] edges = new RaftEdge[]
-            {
-                horizontalLine.MinEdge,
-                horizontalLine.MaxEdge,
-                verticalLine.MinEdge,
-                verticalLine.MaxEdge
-            };
-
-            int minDistance = edges.Min(edge => (cell - edge.Node.Tile.Cell).sqrMagnitude);
-
-            closestEdge = edges
-                .Where(edge => (cell - edge.Node.Tile.Cell).sqrMagnitude == minDistance)
-                .OrderBy(_ => Random.value)
-                .First();
-
-            return true;
         }
 
         public bool TryGetClosestPerimeterNode(Vector3 position, Func<RaftPerimeterNode, bool> predicate, out RaftPerimeterNode node)
