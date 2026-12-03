@@ -18,7 +18,6 @@ namespace NoMoreFishAndChips.Environments
         [SerializeField] private BoxCollider _boxCollider;
 
         [SerializeField] private OceanWaveData[] _waveDatas;
-        [SerializeField, Range(0f, 1f)] private float _submergePercent = 0.5f;
         [SerializeField] private Vector3 _linearDrag = new Vector3(5f, 1f, 5f);
         [SerializeField] private float _angularDrag = 2.5f;
         [SerializeField] private Vector2 _currentDirection = Vector2.down;
@@ -39,6 +38,7 @@ namespace NoMoreFishAndChips.Environments
         private const string HorizonColorName = "_HorizonColor";
         private const string HorizonEmissionName = "_HorizonEmission";
 
+        public const float DefaultSubmergePercent = 0.5f;
         public const float SetCurrentDuration = 2.5f;
 
         public const int GridResolution = 2;
@@ -191,7 +191,7 @@ namespace NoMoreFishAndChips.Environments
                         return;
                     }
 
-                    BuoyancyOnTriggerStay(collider, height, floatable.Rigidbody);
+                    BuoyancyOnTriggerStay(collider, height, floatable);
                     CurrentOnTriggerStay(floatable, false);
                     DragOnTriggerStay(collider, floatable.Rigidbody);
                 }
@@ -204,15 +204,15 @@ namespace NoMoreFishAndChips.Environments
             return Mathf.Clamp01(depth / collider.bounds.size.y);
         }
 
-        private void BuoyancyOnTriggerStay(Collider collider, float height, Rigidbody rigidbody)
+        private void BuoyancyOnTriggerStay(Collider collider, float height, IFloatable floatable)
         {
             // More mass = more force
-            float strength = rigidbody.mass * Physics.gravity.magnitude / _submergePercent;
+            float strength = floatable.Rigidbody.mass * Physics.gravity.magnitude / floatable.SubmergePercent;
             float factor = GetBuoyancyFactor(collider, height);
             Vector3 force = Vector3.up * strength * factor;
 
             // Push the entity upwards to simulate floating
-            rigidbody.AddForce(force, ForceMode.Force);
+            floatable.Rigidbody.AddForce(force, ForceMode.Force);
         }
 
         // Current is referring to motion in water

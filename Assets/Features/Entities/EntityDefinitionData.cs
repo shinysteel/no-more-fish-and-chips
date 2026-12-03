@@ -15,6 +15,7 @@ namespace NoMoreFishAndChips.Entities
         [SerializeField] protected EntityDefeatSharedSettings _entityDefeatSharedSettings;
         [SerializeField] private EntityLifecycleSharedSettings _entityLifecycleSharedSettings;
         [SerializeField] protected EntityPhysicsSharedSettings _entityPhysicsSharedSettings;
+        [SerializeField] private EntityPhysicsSettings _entityPhysicsSettings;
         [SerializeField] private EntityHealthSettings _entityHealthSettings;
 
         public EntityId Id => _id;
@@ -24,6 +25,7 @@ namespace NoMoreFishAndChips.Entities
         public EntityDefeatSharedSettings EntityDefeatSharedSettings => _entityDefeatSharedSettings;
         public EntityLifecycleSharedSettings EntityLifecycleSharedSettings => _entityLifecycleSharedSettings;
         public EntityPhysicsSharedSettings EntityPhysicsSharedSettings => _entityPhysicsSharedSettings;
+        public EntityPhysicsSettings EntityPhysicsSettings => _entityPhysicsSettings;
         public EntityHealthSettings EntityHealthSettings => _entityHealthSettings;
     }
 }

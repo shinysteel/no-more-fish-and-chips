@@ -15,7 +15,7 @@ namespace NoMoreFishAndChips.Entities
         public CharacterPhysicsLogic CharacterPhysicsLogic => (CharacterPhysicsLogic)EntityPhysicsLogic;
         public CharacterRagdollLogic CharacterRagdollLogic => GetLogic<CharacterRagdollLogic>();
         public CharacterActLogic CharacterActLogic => GetLogic<CharacterActLogic>();
-        public CharacterNavigateLogic CharacterNavigateLogic => GetLogic<CharacterNavigateLogic>();
+        public CharacterNavigateLogic CharacterNavigateLogic => GetLogic<CharacterNavigateLogic>(); 
 
         protected override EntityLogicFactory CreateLogicFactory()
         {

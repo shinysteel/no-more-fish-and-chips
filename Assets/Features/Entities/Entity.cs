@@ -38,6 +38,7 @@ namespace NoMoreFishAndChips.Entities
 
         SurfaceType ISurface.SurfaceType => _entityDefinitionData.SurfaceType;
         Rigidbody IFloatable.Rigidbody => _rigidbody;
+        float IFloatable.SubmergePercent => EntityPhysicsLogic.SubmergePercent;
 
         protected override void Awake()
         {

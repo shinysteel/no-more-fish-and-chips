@@ -1,5 +1,6 @@
 using NoMoreFishAndChips.Audio;
 using NoMoreFishAndChips.Cameras;
+using NoMoreFishAndChips.Environments;
 using PurrNet;
 using ShinyOwl.Common;
 using System;
@@ -14,9 +15,11 @@ namespace NoMoreFishAndChips.Entities
         protected Collider _collider;
 
         private EntityPhysicsSharedSettings _sharedSettings;
+        private EntityPhysicsSettings _settings;
 
         public Rigidbody Rigidbody => _rigidbody;
         public Collider Collider => _collider;
+        public float SubmergePercent => _settings.SubmergePercent;
 
         public EntityPhysicsLogic(Entity entity, Rigidbody rigidbody, Collider collider) : base(entity)
         {
@@ -24,6 +27,7 @@ namespace NoMoreFishAndChips.Entities
             _collider = collider;
 
             _sharedSettings = _entity.EntityDefinitionData.EntityPhysicsSharedSettings;
+            _settings = entity.EntityDefinitionData.EntityPhysicsSettings;
         }
 
         public override void OnSpawned()
