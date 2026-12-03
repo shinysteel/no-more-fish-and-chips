@@ -19,8 +19,12 @@ namespace NoMoreFishAndChips.Entities
     public class SharkArriveSettings
     {
         [SerializeField] private FloatRange _distanceRange = new FloatRange(2f, 3f);
+        [SerializeField] private float _depth = 0.5f;
+        [SerializeField] private float _duration = 0.5f;
 
         public FloatRange DistanceRange => _distanceRange;
+        public float Depth => _depth;
+        public float Duration => _duration;
     }
 
     public class SharkBiteSettings

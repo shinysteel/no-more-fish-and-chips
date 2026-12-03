@@ -25,7 +25,7 @@ MonoBehaviour:
   _entityLifecycleSharedSettings: {fileID: 11400000, guid: 6a93d339f0cea4e4f98636516b21a396, type: 2}
   _entityPhysicsSharedSettings: {fileID: 11400000, guid: 4b5bf818b8bf9aa4ebab2db38fe36cf7, type: 2}
   _entityPhysicsSettings:
-    _submergePercent: 0.25
+    _submergePercent: 0.75
   _entityHealthSettings:
     _health: 3
     _isDamageable: 1
@@ -42,3 +42,5 @@ MonoBehaviour:
     _distanceRange:
       _min: 2
       _max: 3
+    _depth: 0.5
+    _duration: 0.5

@@ -32,8 +32,12 @@ namespace NoMoreFishAndChips.Entities
 
     public class SharkArriveState : SharkState
     {
+        private SharkArriveSettings _settings;
+
         public SharkArriveState(StateMachine<ESharkState> parent, Shark shark) : base(parent, shark)
-        { }
+        {
+            _settings = _shark.DefinitionData.ArriveSettings;
+        }
 
         public override void Enter()
         {
@@ -44,16 +48,26 @@ namespace NoMoreFishAndChips.Entities
             RaftEdge edge = line.GetRandomEdge();
 
             Vector3 position = _context.Raft.Queries.TileCellToWorldPosition(edge.Node.Tile.Cell);
-            position += edge.Direction3d * _shark.DefinitionData.ArriveSettings.DistanceRange.RandomRange();
+
+            position += edge.Direction3d * _settings.DistanceRange.RandomRange();
+            position += Vector3.Cross(edge.Direction3d, Vector3.up) * (Random.value - 0.5f);
+            position += Vector3.down * _settings.Depth;
+
             _shark.EntityPhysicsLogic.Rigidbody.position = position;
 
             Quaternion rotation = Quaternion.LookRotation(-edge.Direction3d, Vector3.up);
             _shark.EntityPhysicsLogic.Rigidbody.rotation = rotation;
         }
-        
-        // choose a random edge
-        // face it
-        // offset randomly perpendicular
+
+        public override void Tick()
+        {
+            base.Tick();
+
+            if (_stateTimer >= _settings.Duration)
+            {
+                _parentStateMachine.ChangeState(ESharkState.Approach);
+            }
+        }
     }
 
     public class SharkApproachState : SharkState
