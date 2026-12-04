@@ -101,21 +101,20 @@ namespace NoMoreFishAndChips.Entities
             // If we are already facing a tile, go straight to slam state
             if (CanSlam())
             {
-                _tentacle.SetSlamDirection(_tentacle.transform.forward);
                 _parentStateMachine.ChangeState(ETentacleState.Slam);
             }
             // Otherwise, determine how to approach the raft
             else
             {
-                _tentacle.CharacterNavigateLogic.StartNavigation(_context.Ocean, DetermineTargetPosition(),
+                _tentacle.CharacterNavigateLogic.StartNavigation(_context.Ocean, _tentacle.DetermineTargetPosition(),
                     onTrySetPath: (bool set) =>
                     {
                         if (!set)
                         {
-                            _tentacle.CharacterNavigateLogic.SetTargetPosition(DetermineTargetPosition());
+                            _tentacle.CharacterNavigateLogic.SetTargetPosition(_tentacle.DetermineTargetPosition());
                         }
                     },
-                    onPathStale: () => _tentacle.CharacterNavigateLogic.SetTargetPosition(DetermineTargetPosition()),
+                    onPathStale: () => _tentacle.CharacterNavigateLogic.SetTargetPosition(_tentacle.DetermineTargetPosition()),
                     onDestinationReached: () => _parentStateMachine.ChangeState(ETentacleState.Slam));
             }
         }
@@ -146,56 +145,6 @@ namespace NoMoreFishAndChips.Entities
             return false;
         }
 
-        private Vector2 DetermineTargetPosition()
-        {
-            // Find the closest perimeter node. Note: there is a scenario where all remaining tiles are 'defeated'
-            if (!_context.Raft.Queries.TryGetClosestPerimeterNode(_tentacle.transform.position, (RaftPerimeterNode node) => !node.Tile.EntityDefeatLogic.IsDefeated, out RaftPerimeterNode node))
-            {
-                return Vector2.zero;
-            }
-
-            // Find the closest side
-            float closestDistance = Mathf.Infinity;
-            Vector3 closestDirection3d = Vector3.zero;
-
-            foreach (Vector3 direction in node.OpenDirections)
-            {
-                Vector3 position = node.Tile.transform.position;
-                position.y = _tentacle.transform.position.y;
-                position += direction * 0.5f;
-                float distance = Vector3.Distance(position, _tentacle.transform.position);
-
-                if (distance < closestDistance)
-                {
-                    closestDistance = distance;
-                    closestDirection3d = direction;
-                }
-            }
-
-            _tentacle.SetSlamDirection(-closestDirection3d);
-
-            // Approach from that side
-            Vector3 targetPosition = _context.Raft.Queries.TileCellToWorldPosition(node.Tile.Cell);
-            targetPosition += closestDirection3d * 0.5f;
-            targetPosition += closestDirection3d * _tentacle.CharacterPhysicsLogic.CapsuleCollider.radius;
-
-            // Add some perpendicular randomness
-            Vector2Int closestDirection2d = new Vector2Int((int)closestDirection3d.x, (int)closestDirection3d.z);
-            Vector2Int targetCell = node.Tile.Cell + closestDirection2d;
-            Vector3 perpendicularDirection3d = Vector3.Cross(closestDirection3d, Vector3.up);
-            Vector2Int perpendicularDirection2d = new Vector2Int((int)perpendicularDirection3d.x, (int)perpendicularDirection3d.z);
-
-            float perpendicularMin = !_context.Raft.Tiles.ContainsKey(targetCell - perpendicularDirection2d) ? -0.5f : -0.5f + _tentacle.CharacterPhysicsLogic.CapsuleCollider.radius;
-            float perpendicularMax = !_context.Raft.Tiles.ContainsKey(targetCell + perpendicularDirection2d) ? 0.5f : 0.5f - _tentacle.CharacterPhysicsLogic.CapsuleCollider.radius;
-
-            perpendicularMin = Mathf.Min(perpendicularMin, 0f);
-            perpendicularMax = Mathf.Max(perpendicularMax, 0f);
-
-            targetPosition += perpendicularDirection3d * Random.Range(perpendicularMin, perpendicularMax);
-
-            return _context.Raft.Queries.WorldPositionToStructurePosition(targetPosition);
-        }
-
         public override void Exit()
         {
             base.Exit();
@@ -211,6 +160,7 @@ namespace NoMoreFishAndChips.Entities
 
         private TentacleSlamSettings _settings;
 
+        private Vector3 _direction;
         private NetMarkerHandle _netMarkerHandle;
 
         public TentacleSlamState(StateMachine<ETentacleState> parent, Tentacle tentacle) : base(parent, tentacle)
@@ -256,6 +206,10 @@ namespace NoMoreFishAndChips.Entities
             base.Enter();
 
             _tentacle.EntityModel.Animator.SetBool(Tentacle.IsChargingBoolName, true);
+
+            _context.Raft.Queries.TryGetClosestTile(_tentacle.transform.position, out RaftTile tile);
+            _direction = (tile.transform.position - _tentacle.transform.position);
+            _direction = Utils.Math.GetCardinalDirection(_direction);
         }
 
         public override void Tick()
@@ -280,7 +234,7 @@ namespace NoMoreFishAndChips.Entities
         {
             base.FixedTick();
 
-            _tentacle.CharacterPhysicsLogic.Rotate(_tentacle.SlamDirection, _settings.RotateSpeed);
+            _tentacle.CharacterPhysicsLogic.Rotate(_direction, _settings.RotateSpeed);
         }
 
         public override void Exit()

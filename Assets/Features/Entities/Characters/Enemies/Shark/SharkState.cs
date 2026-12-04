@@ -2,6 +2,8 @@ using NoMoreFishAndChips.Environments;
 using NoMoreFishAndChips.States;
 using ShinyOwl.Common;
 using ShinyOwl.Common.Framework;
+using ShinyOwl.Common.Utils;
+using TMPro;
 using UnityEngine;
 
 namespace NoMoreFishAndChips.Entities
@@ -51,7 +53,7 @@ namespace NoMoreFishAndChips.Entities
             Vector3 position = _context.Raft.Queries.TileCellToWorldPosition(edge.Node.Tile.Cell);
 
             position += edge.Direction3d * _settings.DistanceRange.RandomRange();
-            position += Vector3.Cross(edge.Direction3d, Vector3.up) * (Random.value - 0.5f);
+            position += new Vector3(Random.value - 0.5f, 0f, Random.value - 0.5f);
             position += Vector3.down * _settings.Depth;
 
             _shark.EntityPhysicsLogic.Rigidbody.position = position;
@@ -80,22 +82,16 @@ namespace NoMoreFishAndChips.Entities
         {
             base.Enter();
 
-            _shark.CharacterNavigateLogic.StartNavigation(_context.Ocean, DetermineTargetPosition(),
+            _shark.CharacterNavigateLogic.StartNavigation(_context.Ocean, _shark.DetermineTargetPosition(),
                 onTrySetPath: (bool set) =>
                 {
                     if (!set)
                     {
-                        _shark.CharacterNavigateLogic.SetTargetPosition(DetermineTargetPosition());
+                        _shark.CharacterNavigateLogic.SetTargetPosition(_shark.DetermineTargetPosition());
                     }
                 },
-                onPathStale: () => _shark.CharacterNavigateLogic.SetTargetPosition(DetermineTargetPosition()),
+                onPathStale: () => _shark.CharacterNavigateLogic.SetTargetPosition(_shark.DetermineTargetPosition()),
                 onDestinationReached: () => _parentStateMachine.ChangeState(ESharkState.Bite));
-        }
-
-        private Vector2 DetermineTargetPosition()
-        {
-            _context.Raft.Queries.TryGetClosestEdge(_shark.transform.position, out RaftEdge edge);
-            return _context.Raft.Queries.TileCellToStructurePosition(edge.Node.Tile.Cell + edge.Direction2d);
         }
     }
 
@@ -103,7 +99,7 @@ namespace NoMoreFishAndChips.Entities
     {
         private SharkBiteSettings _settings;
 
-        private RaftEdge _edge;
+        private RaftTile _tile;
 
         public SharkBiteState(StateMachine<ESharkState> parent, Shark shark) : base(parent, shark)
         {
@@ -114,7 +110,7 @@ namespace NoMoreFishAndChips.Entities
         {
             base.Enter();
 
-            _context.Raft.Queries.TryGetClosestEdge(_shark.transform.position, out _edge);
+            _context.Raft.Queries.TryGetClosestTile(_shark.transform.position, out _tile);
 
             _shark.EntityModel.Animator.SetBool(Shark.IsBitingBoolName, true);
         }
@@ -123,15 +119,14 @@ namespace NoMoreFishAndChips.Entities
         {
             base.Tick();
 
-            if (_edge.Node.Tile != null && Vector3.Distance(_shark.transform.position, _edge.Node.Tile.transform.position) <= _settings.Range)
+            if (_tile != null && Vector3.Distance(_shark.transform.position, _tile.transform.position) <= _settings.Range)
             {
-                Vector3 direction = (_edge.Node.Tile.transform.position - _shark.transform.position).normalized;
+                Vector3 direction = (_tile.transform.position - _shark.transform.position);
+                direction = Utils.Math.GetCardinalDirection(direction);
+                Vector3 axis = Vector3.Cross(direction, Vector3.up);
+                direction = Quaternion.AngleAxis(_settings.Pitch, axis) * direction;
 
-                direction.y = 0f;
-                direction.Normalize();
-                direction = Quaternion.AngleAxis(_settings.Pitch, _shark.transform.right) * direction;
-
-                _shark.CharacterPhysicsLogic.Rotate(direction, _settings.RotateSpeed);   
+                _shark.CharacterPhysicsLogic.Rotate(direction, _settings.RotateSpeed);
             }
             else
             {

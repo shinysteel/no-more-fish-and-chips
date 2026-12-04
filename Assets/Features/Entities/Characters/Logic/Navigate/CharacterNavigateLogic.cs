@@ -14,6 +14,8 @@ namespace NoMoreFishAndChips.Entities
         private Action _onPathStale;
         private Action _onDestinationReached;
 
+        public bool IsNavigating => _pathNavigator != null;
+
         public CharacterNavigateLogic(Character character) : base(character)
         {
             _settings = _character.CharacterDefinitionData.NavigateSettings;

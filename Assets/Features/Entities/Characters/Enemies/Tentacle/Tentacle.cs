@@ -18,9 +18,6 @@ namespace NoMoreFishAndChips.Entities
         private AnimatorStateTracker _slamImpactAnimatorStateTracker;
         public AnimatorStateTracker SlamImpactAnimatorStateTracker => _slamImpactAnimatorStateTracker;
 
-        private Vector3 _slamDirection;
-        public Vector3 SlamDirection => _slamDirection;
-
         private const string BaseLayerName = "Base Layer";
 
         public const string IsChargingBoolName = "IsCharging";
@@ -111,11 +108,6 @@ namespace NoMoreFishAndChips.Entities
             {
                 _stateMachine.FixedTick();
             }
-        }
-
-        public void SetSlamDirection(Vector3 direction)
-        {
-            _slamDirection = direction;
         }
 
         private void HandleDefeatedChanged(bool defeated)

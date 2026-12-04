@@ -110,6 +110,22 @@ namespace ShinyOwl.Common.Utils
 
                 return false;
             }
+
+            public static Vector3 GetCardinalDirection(Vector3 direction)
+            {
+                direction = Vector3.ProjectOnPlane(direction, Vector3.up).normalized;
+
+                if (Mathf.Abs(direction.x) >= Mathf.Abs(direction.z))
+                {
+                    direction = new Vector3(Mathf.Sign(direction.x), 0f, 0f);
+                }
+                else
+                {
+                    direction = new Vector3(0f, 0f, Mathf.Sign(direction.z));
+                }
+
+                return direction;
+            }
         }
     }
 }
