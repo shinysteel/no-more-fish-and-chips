@@ -4,13 +4,14 @@ using PurrNet;
 using ShinyOwl.Common;
 using System;
 using UnityEngine;
-using UnityEngine.Events;
+using NoMoreFishAndChips.Audio;
 
 namespace NoMoreFishAndChips.Entities
 {
     public class EntityHealthLogic : EntityLogic
     {
         private UIManager _uiManager;
+        private AudioManager _audioManager;
 
         protected SyncVar<int> _netHealth;
 
@@ -26,6 +27,7 @@ namespace NoMoreFishAndChips.Entities
         public EntityHealthLogic(Entity entity, SyncVar<int> netHealth) : base(entity)
         {
             _uiManager = GameManager.Instance.Get<UIManager>();
+            _audioManager = GameManager.Instance.Get<AudioManager>();
 
             _netHealth = netHealth;
 
@@ -56,6 +58,11 @@ namespace NoMoreFishAndChips.Entities
                 FloatingTextUI ui = _uiManager.CreateWorldUI(_uiManager.Config.FloatingTextUIPrefab, _entity.transform.position + Vector3.up * 0.5f);
                 int difference = Mathf.Abs(current - previous);
                 ui.Setup(difference.ToString());
+
+                if (_settings.HitSoundId != SoundId.None)
+                {
+                    _audioManager.PlaySound(_settings.HitSoundId, _entity.transform.position, 0f);
+                }
             }
 
             OnChanged?.Invoke(previous, current);

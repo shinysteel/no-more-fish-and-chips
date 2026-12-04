@@ -29,6 +29,7 @@ MonoBehaviour:
   _entityHealthSettings:
     _health: 3
     _isDamageable: 1
+    _hitSoundId: 40
   _characterHealthSettings:
     _healthBarOffset: 0.5
   _actSharedSettings: {fileID: 11400000, guid: 1c135009443135c48b9ef778e0500303, type: 2}
