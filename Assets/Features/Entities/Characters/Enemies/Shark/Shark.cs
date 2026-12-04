@@ -16,11 +16,21 @@ namespace NoMoreFishAndChips.Entities
     {
         private StateMachine<ESharkState> _stateMachine;
 
+        private AnimatorStateTracker _crunchAnimatorStateTracker;
+        public AnimatorStateTracker CrunchAnimatorStateTracker => _crunchAnimatorStateTracker;
+
+        private const string CrunchLayerName = "Crunch Layer";
+
         public const string IsBitingBoolName = "IsBiting";
+        public const string CrunchTriggerName = "Crunch";
+
+        private const string CrunchStateName = CrunchLayerName + ".Crunch";
 
         protected override void Awake()
         {
             base.Awake();
+
+            _crunchAnimatorStateTracker = new AnimatorStateTracker(CrunchStateName, false);
 
             _stateMachine = new();
 
@@ -73,6 +83,10 @@ namespace NoMoreFishAndChips.Entities
         protected override void Update()
         {
             base.Update();
+
+            AnimatorStateInfo info = _entityModel.Animator.GetCurrentAnimatorStateInfo(1);
+
+            _crunchAnimatorStateTracker.Tick(info);
 
             if (isOwner)
             {

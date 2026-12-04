@@ -8,6 +8,8 @@ using ShinyOwl.Common.Framework;
 using ShinyOwl.Common.Utils;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UIElements;
+using static UnityEditor.FilePathAttribute;
 
 namespace NoMoreFishAndChips.Entities
 {
@@ -117,6 +119,14 @@ namespace NoMoreFishAndChips.Entities
             _hitboxManager = GameManager.Instance.Get<HitboxManager>();
 
             _settings = _shark.DefinitionData.BiteSettings;
+            
+            _shark.CrunchAnimatorStateTracker.AddEvent(new StateAnimationEvent(0.6f, () =>
+            {
+                if (_shark.isOwner)
+                {
+                    Bite();
+                }
+            }));
         }
 
         public override void Enter()
@@ -214,17 +224,24 @@ namespace NoMoreFishAndChips.Entities
 
                 _netMarkerHandle.SetPosition(position);
                 _netMarkerHandle.SetRotation(rotation);
-                _netMarkerHandle.SetBlend(_biteTimer / _settings.Interval);
+                _netMarkerHandle.SetBlend(Mathf.Min(_biteTimer / _settings.Interval, 1f));
             }
 
             if (_biteTimer >= _settings.Interval)
             {
-                _hitboxManager.SpawnHitbox(_settings.HitboxData, _shark, new SpawnParams() { Position = position, Rotation = rotation });
-
-                RemoveMarker();
+                _shark.EntityModel.SetAnimatorTrigger(Shark.CrunchTriggerName);
 
                 _idleTimer = _settings.IdleDuration;
             }
+        }
+
+        private void Bite()
+        {
+            GetHitboxTransform(out Vector3 position, out Quaternion rotation, out _);
+
+            _hitboxManager.SpawnHitbox(_settings.HitboxData, _shark, new SpawnParams() { Position = position, Rotation = rotation });
+
+            RemoveMarker();
         }
 
         public override void Exit()
