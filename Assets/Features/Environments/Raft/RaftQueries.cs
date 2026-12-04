@@ -133,7 +133,7 @@ namespace NoMoreFishAndChips.Environments
         // x -> Structure
         public Vector2 TileCellToStructurePosition(Vector2Int cell)
         {
-            return cell * 2;
+            return cell * 2 + Vector2.one * 0.5f;
         }
 
         public Vector2Int TileCellToStructureCell(Vector2Int cell)

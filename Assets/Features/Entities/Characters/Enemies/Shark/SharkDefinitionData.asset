@@ -42,10 +42,10 @@ MonoBehaviour:
     _distanceRange:
       _min: 2
       _max: 3
-    _depth: 0.5
+    _depth: 1
     _duration: 0.5
   _biteSettings:
-    _range: 1
+    _range: 1.5
     _pitch: -45
     _rotateSpeed: 1
     _hitboxData: {fileID: 11400000, guid: 8f0211f78d1d68a42a405b7a3a7de599, type: 2}

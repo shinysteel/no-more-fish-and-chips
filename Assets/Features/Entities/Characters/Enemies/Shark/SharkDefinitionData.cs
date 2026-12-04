@@ -30,7 +30,7 @@ namespace NoMoreFishAndChips.Entities
     [Serializable]
     public class SharkBiteSettings
     {
-        [SerializeField] private float _range = 1f;
+        [SerializeField] private float _range = 1.5f;
         [SerializeField] private float _pitch = -45f;
         [SerializeField] private float _rotateSpeed = 1f;
         [SerializeField] private HitboxData _hitboxData;
