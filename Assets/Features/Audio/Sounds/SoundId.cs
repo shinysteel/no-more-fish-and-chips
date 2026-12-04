@@ -42,6 +42,7 @@ namespace NoMoreFishAndChips.Audio
         CraftingKitPanelOpen,
         BuildingKitPanelOpen,
         TentacleCharge,
-        TentacleSlam
+        TentacleSlam,
+        SharkCrunch
     }
 }

@@ -12,10 +12,10 @@ FBXHeaderExtension:  {
 		Year: 2026
 		Month: 12
 		Day: 4
-		Hour: 17
-		Minute: 37
-		Second: 2
-		Millisecond: 710
+		Hour: 20
+		Minute: 55
+		Second: 55
+		Millisecond: 496
 	}
 	Creator: "Blockbench 5.2.4"
 	SceneInfo: "SceneInfo::GlobalInfo", "UserData" {
@@ -49,7 +49,7 @@ FBXHeaderExtension:  {
 	}
 }
 FileId: "iVFoobar"
-CreationTime: "2026-12-04 07:37:02:710"
+CreationTime: "2026-12-04 10:55:55:496"
 Creator: "Made with Blockbench"
 GlobalSettings:  {
 	Version: 1000
@@ -78,7 +78,7 @@ GlobalSettings:  {
 
 Documents:  {
 	Count: 1
-	Document: 1392107023 {
+	Document: 459953295 {
 		Scene: "Scene"
 		Properties70:  {
 			P: "SourceObject", "object", "", ""
@@ -98,7 +98,7 @@ References:
 
 Definitions:  {
 	Version: 100
-	Count: 154
+	Count: 150
 	ObjectType: "GlobalSettings" {
 		Count: 1
 	}
@@ -291,7 +291,7 @@ Definitions:  {
 		}
 	}
 	ObjectType: "AnimationCurveNode" {
-		Count: 20
+		Count: 19
 		PropertyTemplate: "FbxAnimCurveNode" {
 			Properties70:  {
 				P: "d", "Compound", "", ""
@@ -299,7 +299,7 @@ Definitions:  {
 		}
 	}
 	ObjectType: "AnimationCurve" {
-		Count: 60
+		Count: 57
 	}
 }
 
@@ -307,7 +307,7 @@ Definitions:  {
 ;------------------------------------------------------------------
 
 Objects:  {
-	Model: 74548316, "Model::shark", "Null" {
+	Model: 79671160, "Model::shark", "Null" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -321,7 +321,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Model: 78891020, "Model::jaw", "Null" {
+	Model: 71902170, "Model::jaw", "Null" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -335,7 +335,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Model: 72217607, "Model::tail", "Null" {
+	Model: 77975918, "Model::tail", "Null" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -349,7 +349,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Model: 75985860, "Model::dorsal_fin", "Null" {
+	Model: 72737023, "Model::dorsal_fin", "Null" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -363,7 +363,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Model: 75497567, "Model::tail2", "Null" {
+	Model: 79925101, "Model::tail2", "Null" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -377,7 +377,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Model: 78376478, "Model::caudal_fin", "Null" {
+	Model: 72241875, "Model::caudal_fin", "Null" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -391,7 +391,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Model: 73035845, "Model::body", "Null" {
+	Model: 76925155, "Model::body", "Null" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -405,7 +405,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Model: 74521650, "Model::head", "Null" {
+	Model: 74037946, "Model::head", "Null" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -419,7 +419,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Model: 71303705, "Model::pectoral_fin_right", "Null" {
+	Model: 73022110, "Model::pectoral_fin_right", "Null" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -433,7 +433,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Model: 73782281, "Model::pectoral_fin_left", "Null" {
+	Model: 71263016, "Model::pectoral_fin_left", "Null" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -447,7 +447,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Model: 74395028, "Model::teeth_bottom", "Null" {
+	Model: 76212257, "Model::teeth_bottom", "Null" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -461,7 +461,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Model: 71593224, "Model::teeth_top", "Null" {
+	Model: 75807489, "Model::teeth_top", "Null" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -475,7 +475,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Model: 76762427, "Model::eyelid_right", "Null" {
+	Model: 72172266, "Model::eyelid_right", "Null" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -489,7 +489,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Model: 73615288, "Model::eyelid_left", "Null" {
+	Model: 77608118, "Model::eyelid_left", "Null" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -503,7 +503,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Model: 76146702, "Model::body_1", "Mesh" {
+	Model: 70470705, "Model::body_1", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -518,7 +518,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 78582187, "Geometry::body_1", "Mesh" {
+	Geometry: 78658164, "Geometry::body_1", "Mesh" {
 		Vertices: *24 {
 			a: 21.875,34.375,34.375,21.875,34.375,-28.125,21.875,0,34.375,21.875,0,-28.125,-21.875,34.375,-28.125,-21.875,34.375,34.375,-21.875,0,-28.125,-21.875,0,34.375
 		}
@@ -569,7 +569,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 73503225, "Model::tail_1", "Mesh" {
+	Model: 70775904, "Model::tail_1", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -584,7 +584,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 70671319, "Geometry::tail_1", "Mesh" {
+	Geometry: 71905089, "Geometry::tail_1", "Mesh" {
 		Vertices: *24 {
 			a: 15.625,31.25,25,15.625,31.25,-12.5,15.625,3.125,25,15.625,3.125,-12.5,-15.625,31.25,-12.5,-15.625,31.25,25,-15.625,3.125,-12.5,-15.625,3.125,25
 		}
@@ -635,7 +635,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 75065417, "Model::dorsal_fin_1", "Mesh" {
+	Model: 72377006, "Model::dorsal_fin_1", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -650,7 +650,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 77012905, "Geometry::dorsal_fin_1", "Mesh" {
+	Geometry: 73618103, "Geometry::dorsal_fin_1", "Mesh" {
 		Vertices: *24 {
 			a: 6.25,12.5,15.625,6.25,12.5,-12.5,6.25,3.125,15.625,6.25,3.125,-12.5,-3.125,12.5,-12.5,-3.125,12.5,15.625,-3.125,3.125,-12.5,-3.125,3.125,15.625
 		}
@@ -701,7 +701,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 78151897, "Model::dorsal_fin_2", "Mesh" {
+	Model: 77734160, "Model::dorsal_fin_2", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -716,7 +716,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 75561085, "Geometry::dorsal_fin_2", "Mesh" {
+	Geometry: 71954619, "Geometry::dorsal_fin_2", "Mesh" {
 		Vertices: *24 {
 			a: 0,21.875,15.625,0,21.875,-6.25,0,3.125,15.625,0,3.125,-6.25,0,21.875,-6.25,0,21.875,15.625,0,3.125,-6.25,0,3.125,15.625
 		}
@@ -767,7 +767,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 78289825, "Model::jaw_1", "Mesh" {
+	Model: 76920447, "Model::jaw_1", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -782,7 +782,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 73545323, "Geometry::jaw_1", "Mesh" {
+	Geometry: 70839782, "Geometry::jaw_1", "Mesh" {
 		Vertices: *24 {
 			a: 15.625,9.375,34.375,15.625,9.375,9.375,15.625,0,34.375,15.625,0,9.375,-12.5,9.375,9.375,-12.5,9.375,34.375,-12.5,0,9.375,-12.5,0,34.375
 		}
@@ -833,7 +833,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 75685160, "Model::tail2_1", "Mesh" {
+	Model: 71592278, "Model::tail2_1", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -848,7 +848,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 74469429, "Geometry::tail2_1", "Mesh" {
+	Geometry: 72432410, "Geometry::tail2_1", "Mesh" {
 		Vertices: *24 {
 			a: 12.5,15.625,18.75,12.5,15.625,-12.5,12.5,-3.125,18.75,12.5,-3.125,-12.5,-9.375,15.625,-12.5,-9.375,15.625,18.75,-9.375,-3.125,-12.5,-9.375,-3.125,18.75
 		}
@@ -899,7 +899,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 79790371, "Model::head_1", "Mesh" {
+	Model: 72150138, "Model::head_1", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -914,7 +914,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 74331169, "Geometry::head_1", "Mesh" {
+	Geometry: 70394817, "Geometry::head_1", "Mesh" {
 		Vertices: *24 {
 			a: 18.75,12.5,25,18.75,12.5,-6.25,18.75,-6.25,25,18.75,-6.25,-6.25,-15.625,12.5,-6.25,-15.625,12.5,25,-15.625,-6.25,-6.25,-15.625,-6.25,25
 		}
@@ -965,7 +965,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 74403804, "Model::caudal_fin_1", "Mesh" {
+	Model: 70796722, "Model::caudal_fin_1", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -980,7 +980,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 74315402, "Geometry::caudal_fin_1", "Mesh" {
+	Geometry: 72480041, "Geometry::caudal_fin_1", "Mesh" {
 		Vertices: *24 {
 			a: 0,6.25,9.375,0,6.25,-9.375,0,-6.25,9.375,0,-6.25,-9.375,-3.125,6.25,-9.375,-3.125,6.25,9.375,-3.125,-6.25,-9.375,-3.125,-6.25,9.375
 		}
@@ -1031,7 +1031,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 79772735, "Model::caudal_fin_2", "Mesh" {
+	Model: 77067074, "Model::caudal_fin_2", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -1046,7 +1046,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 79916392, "Geometry::caudal_fin_2", "Mesh" {
+	Geometry: 79173198, "Geometry::caudal_fin_2", "Mesh" {
 		Vertices: *24 {
 			a: -3.125,25,12.5,-3.125,25,-6.25,-3.125,-15.625,12.5,-3.125,-15.625,-6.25,-3.125,25,-6.25,-3.125,25,12.5,-3.125,-15.625,-6.25,-3.125,-15.625,12.5
 		}
@@ -1097,7 +1097,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 79951268, "Model::pectoral_fin_right_1", "Mesh" {
+	Model: 70525166, "Model::pectoral_fin_right_1", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -1112,7 +1112,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 77904749, "Geometry::pectoral_fin_right_1", "Mesh" {
+	Geometry: 75309677, "Geometry::pectoral_fin_right_1", "Mesh" {
 		Vertices: *24 {
 			a: 3.125,3.125,12.5,3.125,3.125,-6.25,3.125,0,12.5,3.125,0,-6.25,-15.625,3.125,-6.25,-15.625,3.125,12.5,-15.625,0,-6.25,-15.625,0,12.5
 		}
@@ -1163,7 +1163,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 78183472, "Model::pectoral_fin_right_2", "Mesh" {
+	Model: 71801377, "Model::pectoral_fin_right_2", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -1178,7 +1178,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 70174697, "Geometry::pectoral_fin_right_2", "Mesh" {
+	Geometry: 79521432, "Geometry::pectoral_fin_right_2", "Mesh" {
 		Vertices: *24 {
 			a: 3.125,0,9.375,3.125,0,-3.125,3.125,0,9.375,3.125,0,-3.125,-12.5,0,-3.125,-12.5,0,9.375,-12.5,0,-3.125,-12.5,0,9.375
 		}
@@ -1229,7 +1229,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 77394003, "Model::pectoral_fin_left_1", "Mesh" {
+	Model: 79816135, "Model::pectoral_fin_left_1", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -1244,7 +1244,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 79395082, "Geometry::pectoral_fin_left_1", "Mesh" {
+	Geometry: 79915230, "Geometry::pectoral_fin_left_1", "Mesh" {
 		Vertices: *24 {
 			a: 15.625,3.125,12.5,15.625,3.125,-6.25,15.625,0,12.5,15.625,0,-6.25,-3.125,3.125,-6.25,-3.125,3.125,12.5,-3.125,0,-6.25,-3.125,0,12.5
 		}
@@ -1295,7 +1295,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 74138851, "Model::pectoral_fin_left_2", "Mesh" {
+	Model: 73568774, "Model::pectoral_fin_left_2", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -1310,7 +1310,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 77666851, "Geometry::pectoral_fin_left_2", "Mesh" {
+	Geometry: 77138721, "Geometry::pectoral_fin_left_2", "Mesh" {
 		Vertices: *24 {
 			a: 12.5,0,9.375,12.5,0,-3.125,12.5,0,9.375,12.5,0,-3.125,-3.125,0,-3.125,-3.125,0,9.375,-3.125,0,-3.125,-3.125,0,9.375
 		}
@@ -1361,7 +1361,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 73661405, "Model::teeth_bottom_1", "Mesh" {
+	Model: 73786285, "Model::teeth_bottom_1", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -1376,7 +1376,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 78170709, "Geometry::teeth_bottom_1", "Mesh" {
+	Geometry: 73040708, "Geometry::teeth_bottom_1", "Mesh" {
 		Vertices: *24 {
 			a: 12.5,6.25,-3.125,12.5,6.25,-3.125,12.5,0,-3.125,12.5,0,-3.125,-15.625,6.25,-3.125,-15.625,6.25,-3.125,-15.625,0,-3.125,-15.625,0,-3.125
 		}
@@ -1427,7 +1427,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 73040370, "Model::teeth_bottom_2", "Mesh" {
+	Model: 71360017, "Model::teeth_bottom_2", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -1442,7 +1442,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 76272194, "Geometry::teeth_bottom_2", "Mesh" {
+	Geometry: 71635015, "Geometry::teeth_bottom_2", "Mesh" {
 		Vertices: *24 {
 			a: -15.625,12.5,25,-15.625,12.5,-3.125,-15.625,0,25,-15.625,0,-3.125,-15.625,12.5,-3.125,-15.625,12.5,25,-15.625,0,-3.125,-15.625,0,25
 		}
@@ -1493,7 +1493,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 72509080, "Model::teeth_bottom_3", "Mesh" {
+	Model: 77117539, "Model::teeth_bottom_3", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -1508,7 +1508,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 79464233, "Geometry::teeth_bottom_3", "Mesh" {
+	Geometry: 72121267, "Geometry::teeth_bottom_3", "Mesh" {
 		Vertices: *24 {
 			a: -15.625,12.5,25,-15.625,12.5,-3.125,-15.625,0,25,-15.625,0,-3.125,-15.625,12.5,-3.125,-15.625,12.5,25,-15.625,0,-3.125,-15.625,0,25
 		}
@@ -1559,7 +1559,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 78597149, "Model::jaw_2", "Mesh" {
+	Model: 79962379, "Model::jaw_2", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -1574,7 +1574,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 73152219, "Geometry::jaw_2", "Mesh" {
+	Geometry: 73749717, "Geometry::jaw_2", "Mesh" {
 		Vertices: *24 {
 			a: 15.625,9.375,28.125,15.625,9.375,15.625,15.625,3.125,28.125,15.625,3.125,15.625,-12.5,9.375,15.625,-12.5,9.375,28.125,-12.5,3.125,15.625,-12.5,3.125,28.125
 		}
@@ -1625,7 +1625,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 76595076, "Model::teeth_top_1", "Mesh" {
+	Model: 77861461, "Model::teeth_top_1", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -1640,7 +1640,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 78756077, "Geometry::teeth_top_1", "Mesh" {
+	Geometry: 74868403, "Geometry::teeth_top_1", "Mesh" {
 		Vertices: *24 {
 			a: 15.625,6.25,-3.093749999999995,15.625,6.25,-3.093749999999995,15.625,0,-3.093749999999995,15.625,0,-3.093749999999995,-12.5,6.25,-3.093749999999995,-12.5,6.25,-3.093749999999995,-12.5,0,-3.093749999999995,-12.5,0,-3.093749999999995
 		}
@@ -1691,7 +1691,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 70530140, "Model::teeth_top_2", "Mesh" {
+	Model: 71454458, "Model::teeth_top_2", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -1706,7 +1706,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 71857741, "Geometry::teeth_top_2", "Mesh" {
+	Geometry: 71466865, "Geometry::teeth_top_2", "Mesh" {
 		Vertices: *24 {
 			a: 15.59375,6.25,15.625,15.59375,6.25,-3.125,15.59375,0,15.625,15.59375,0,-3.125,15.59375,6.25,-3.125,15.59375,6.25,15.625,15.59375,0,-3.125,15.59375,0,15.625
 		}
@@ -1757,7 +1757,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 73103196, "Model::teeth_top_3", "Mesh" {
+	Model: 79346251, "Model::teeth_top_3", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -1772,7 +1772,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 78541252, "Geometry::teeth_top_3", "Mesh" {
+	Geometry: 75808068, "Geometry::teeth_top_3", "Mesh" {
 		Vertices: *24 {
 			a: 15.656249999999998,6.25,15.625,15.656249999999998,6.25,-3.125,15.656249999999998,0,15.625,15.656249999999998,0,-3.125,15.656249999999998,6.25,-3.125,15.656249999999998,6.25,15.625,15.656249999999998,0,-3.125,15.656249999999998,0,15.625
 		}
@@ -1823,7 +1823,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 75706860, "Model::head_2", "Mesh" {
+	Model: 71812361, "Model::head_2", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -1838,7 +1838,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 70358666, "Geometry::head_2", "Mesh" {
+	Geometry: 76473184, "Geometry::head_2", "Mesh" {
 		Vertices: *24 {
 			a: 18.78125,12.531249999999998,3.156249999999994,18.78125,12.531249999999998,-12.531249999999993,18.78125,-3.156249999999999,3.156249999999994,18.78125,-3.156249999999999,-12.531249999999993,-9.40625,12.531249999999998,-12.531249999999993,-9.40625,12.531249999999998,3.156249999999994,-9.40625,-3.156249999999999,-12.531249999999993,-9.40625,-3.156249999999999,3.156249999999994
 		}
@@ -1889,7 +1889,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 74992051, "Model::eyelid_right_1", "Mesh" {
+	Model: 73657774, "Model::eyelid_right_1", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -1904,7 +1904,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 77208631, "Geometry::eyelid_right_1", "Mesh" {
+	Geometry: 71588842, "Geometry::eyelid_right_1", "Mesh" {
 		Vertices: *24 {
 			a: 3.156249999999999,3.156249999999999,6.281249999999999,3.156249999999999,3.156249999999999,-6.2812499999999885,3.156249999999999,-3.156249999999999,6.281249999999999,3.156249999999999,-3.156249999999999,-6.2812499999999885,-0.031249999999999334,3.156249999999999,-6.2812499999999885,-0.031249999999999334,3.156249999999999,6.281249999999999,-0.031249999999999334,-3.156249999999999,-6.2812499999999885,-0.031249999999999334,-3.156249999999999,6.281249999999999
 		}
@@ -1955,7 +1955,7 @@ Objects:  {
 			}
 		}
 	}
-	Model: 79864442, "Model::eyelid_left_1", "Mesh" {
+	Model: 77914841, "Model::eyelid_left_1", "Mesh" {
 		Version: 232
 		Properties70:  {
 			P: "RotationActive", "bool", "", "",1
@@ -1970,7 +1970,7 @@ Objects:  {
 		Shading: Y
 		Culling: "CullingOff"
 	}
-	Geometry: 70553712, "Geometry::eyelid_left_1", "Mesh" {
+	Geometry: 70327154, "Geometry::eyelid_left_1", "Mesh" {
 		Vertices: *24 {
 			a: 0.031249999999999334,3.156249999999999,6.281249999999999,0.031249999999999334,3.156249999999999,-6.2812499999999885,0.031249999999999334,-3.156249999999999,6.281249999999999,0.031249999999999334,-3.156249999999999,-6.2812499999999885,-3.156249999999999,3.156249999999999,-6.2812499999999885,-3.156249999999999,3.156249999999999,6.281249999999999,-3.156249999999999,-3.156249999999999,-6.2812499999999885,-3.156249999999999,-3.156249999999999,6.281249999999999
 		}
@@ -2021,7 +2021,7 @@ Objects:  {
 			}
 		}
 	}
-	Material: 74456729, "Material::Shark.png", "" {
+	Material: 75319829, "Material::Shark.png", "" {
 		Version: 102
 		ShadingModel: "lambert"
 		MultiLayer: 0
@@ -2032,7 +2032,7 @@ Objects:  {
 			P: "Opacity", "double", "Number", "",1
 		}
 	}
-	Texture: 72004792, "Texture::Shark.png", "" {
+	Texture: 75285814, "Texture::Shark.png", "" {
 		Type: "TextureVideoClip"
 		Version: 202
 		TextureName: "Texture::Shark.png"
@@ -2044,7 +2044,7 @@ Objects:  {
 		Texture_Alpha_Source: "None"
 		Cropping: 0,0,0,0
 	}
-	Video: 73280961, "Video::Shark.png", "Clip" {
+	Video: 76044696, "Video::Shark.png", "Clip" {
 		Type: "Clip"
 		Properties70:  {
 			P: "Path", "KString", "XRefUrl", "", "C:\Users\User\OneDrive\Desktop\GitHub Projects\no-more-fish-and-chips\Assets\Features\Entities\Characters\Enemies\Shark\Shark.png"
@@ -2053,22 +2053,22 @@ Objects:  {
 		Filename: "C:\Users\User\OneDrive\Desktop\GitHub Projects\no-more-fish-and-chips\Assets\Features\Entities\Characters\Enemies\Shark\Shark.png"
 		RelativeFilename: "Shark.png"
 	}
-	AnimationStack: 70991152, "AnimStack::Shark_Swim", "" {
+	AnimationStack: 79870439, "AnimStack::Shark_Swim", "" {
 		Properties70:  {
 			P: "LocalStop", "KTime", "Time", "",92372316000
 			P: "ReferenceStop", "KTime", "Time", "",92372316000
 		}
 	}
-	AnimationLayer: 72129411, "AnimLayer::Shark_Swim", "" {
+	AnimationLayer: 74426637, "AnimLayer::Shark_Swim", "" {
 	}
-	AnimationCurveNode: 76514492, "AnimCurveNode::Shark_Swim.R", "" {
+	AnimationCurveNode: 72783566, "AnimCurveNode::Shark_Swim.R", "" {
 		Properties70:  {
 			P: "d|X", "Number", "", "A",1
 			P: "d|Y", "Number", "", "A",1
 			P: "d|Z", "Number", "", "A",1
 		}
 	}
-	AnimationCurve: 79243119, "AnimCurve::Shark_Swim.RX", "" {
+	AnimationCurve: 74158767, "AnimCurve::Shark_Swim.RX", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *1 {
@@ -2087,7 +2087,7 @@ Objects:  {
 			a: 1
 		}
 	}
-	AnimationCurve: 73919809, "AnimCurve::Shark_Swim.RY", "" {
+	AnimationCurve: 71284794, "AnimCurve::Shark_Swim.RY", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *1 {
@@ -2106,7 +2106,7 @@ Objects:  {
 			a: 1
 		}
 	}
-	AnimationCurve: 72082940, "AnimCurve::Shark_Swim.RZ", "" {
+	AnimationCurve: 74905220, "AnimCurve::Shark_Swim.RZ", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *1 {
@@ -2125,14 +2125,14 @@ Objects:  {
 			a: 1
 		}
 	}
-	AnimationCurveNode: 70792887, "AnimCurveNode::Shark_Swim.R", "" {
+	AnimationCurveNode: 72288820, "AnimCurveNode::Shark_Swim.R", "" {
 		Properties70:  {
 			P: "d|X", "Number", "", "A",1
 			P: "d|Y", "Number", "", "A",1
 			P: "d|Z", "Number", "", "A",1
 		}
 	}
-	AnimationCurve: 75580702, "AnimCurve::Shark_Swim.RX", "" {
+	AnimationCurve: 70153169, "AnimCurve::Shark_Swim.RX", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *39 {
@@ -2151,7 +2151,7 @@ Objects:  {
 			a: 39
 		}
 	}
-	AnimationCurve: 73819408, "AnimCurve::Shark_Swim.RY", "" {
+	AnimationCurve: 79699204, "AnimCurve::Shark_Swim.RY", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *39 {
@@ -2170,7 +2170,7 @@ Objects:  {
 			a: 39
 		}
 	}
-	AnimationCurve: 74773925, "AnimCurve::Shark_Swim.RZ", "" {
+	AnimationCurve: 78414741, "AnimCurve::Shark_Swim.RZ", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *39 {
@@ -2189,14 +2189,14 @@ Objects:  {
 			a: 39
 		}
 	}
-	AnimationCurveNode: 72263948, "AnimCurveNode::Shark_Swim.R", "" {
+	AnimationCurveNode: 76103685, "AnimCurveNode::Shark_Swim.R", "" {
 		Properties70:  {
 			P: "d|X", "Number", "", "A",1
 			P: "d|Y", "Number", "", "A",1
 			P: "d|Z", "Number", "", "A",1
 		}
 	}
-	AnimationCurve: 72374532, "AnimCurve::Shark_Swim.RX", "" {
+	AnimationCurve: 79932523, "AnimCurve::Shark_Swim.RX", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *39 {
@@ -2215,7 +2215,7 @@ Objects:  {
 			a: 39
 		}
 	}
-	AnimationCurve: 71135798, "AnimCurve::Shark_Swim.RY", "" {
+	AnimationCurve: 73950912, "AnimCurve::Shark_Swim.RY", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *39 {
@@ -2234,7 +2234,7 @@ Objects:  {
 			a: 39
 		}
 	}
-	AnimationCurve: 74790560, "AnimCurve::Shark_Swim.RZ", "" {
+	AnimationCurve: 71492868, "AnimCurve::Shark_Swim.RZ", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *39 {
@@ -2253,14 +2253,14 @@ Objects:  {
 			a: 39
 		}
 	}
-	AnimationCurveNode: 78280345, "AnimCurveNode::Shark_Swim.R", "" {
+	AnimationCurveNode: 76381449, "AnimCurveNode::Shark_Swim.R", "" {
 		Properties70:  {
 			P: "d|X", "Number", "", "A",1
 			P: "d|Y", "Number", "", "A",1
 			P: "d|Z", "Number", "", "A",1
 		}
 	}
-	AnimationCurve: 71906259, "AnimCurve::Shark_Swim.RX", "" {
+	AnimationCurve: 73189340, "AnimCurve::Shark_Swim.RX", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *39 {
@@ -2279,7 +2279,7 @@ Objects:  {
 			a: 39
 		}
 	}
-	AnimationCurve: 72532342, "AnimCurve::Shark_Swim.RY", "" {
+	AnimationCurve: 75846848, "AnimCurve::Shark_Swim.RY", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *39 {
@@ -2298,7 +2298,7 @@ Objects:  {
 			a: 39
 		}
 	}
-	AnimationCurve: 79862173, "AnimCurve::Shark_Swim.RZ", "" {
+	AnimationCurve: 76458070, "AnimCurve::Shark_Swim.RZ", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *39 {
@@ -2317,14 +2317,14 @@ Objects:  {
 			a: 39
 		}
 	}
-	AnimationCurveNode: 72349328, "AnimCurveNode::Shark_Swim.R", "" {
+	AnimationCurveNode: 70025614, "AnimCurveNode::Shark_Swim.R", "" {
 		Properties70:  {
 			P: "d|X", "Number", "", "A",1
 			P: "d|Y", "Number", "", "A",1
 			P: "d|Z", "Number", "", "A",1
 		}
 	}
-	AnimationCurve: 71615507, "AnimCurve::Shark_Swim.RX", "" {
+	AnimationCurve: 70373069, "AnimCurve::Shark_Swim.RX", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *39 {
@@ -2343,7 +2343,7 @@ Objects:  {
 			a: 39
 		}
 	}
-	AnimationCurve: 76726928, "AnimCurve::Shark_Swim.RY", "" {
+	AnimationCurve: 73500049, "AnimCurve::Shark_Swim.RY", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *39 {
@@ -2362,7 +2362,7 @@ Objects:  {
 			a: 39
 		}
 	}
-	AnimationCurve: 74628528, "AnimCurve::Shark_Swim.RZ", "" {
+	AnimationCurve: 78904112, "AnimCurve::Shark_Swim.RZ", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *39 {
@@ -2381,14 +2381,14 @@ Objects:  {
 			a: 39
 		}
 	}
-	AnimationCurveNode: 79110992, "AnimCurveNode::Shark_Swim.R", "" {
+	AnimationCurveNode: 72738469, "AnimCurveNode::Shark_Swim.R", "" {
 		Properties70:  {
 			P: "d|X", "Number", "", "A",1
 			P: "d|Y", "Number", "", "A",1
 			P: "d|Z", "Number", "", "A",1
 		}
 	}
-	AnimationCurve: 79658728, "AnimCurve::Shark_Swim.RX", "" {
+	AnimationCurve: 73614867, "AnimCurve::Shark_Swim.RX", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *39 {
@@ -2407,7 +2407,7 @@ Objects:  {
 			a: 39
 		}
 	}
-	AnimationCurve: 78673851, "AnimCurve::Shark_Swim.RY", "" {
+	AnimationCurve: 73039682, "AnimCurve::Shark_Swim.RY", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *39 {
@@ -2426,7 +2426,7 @@ Objects:  {
 			a: 39
 		}
 	}
-	AnimationCurve: 79087566, "AnimCurve::Shark_Swim.RZ", "" {
+	AnimationCurve: 70227017, "AnimCurve::Shark_Swim.RZ", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *39 {
@@ -2445,22 +2445,22 @@ Objects:  {
 			a: 39
 		}
 	}
-	AnimationStack: 70358993, "AnimStack::Shark_Bite", "" {
+	AnimationStack: 78416891, "AnimStack::Shark_Bite", "" {
 		Properties70:  {
 			P: "LocalStop", "KTime", "Time", "",46186158000
 			P: "ReferenceStop", "KTime", "Time", "",46186158000
 		}
 	}
-	AnimationLayer: 77324408, "AnimLayer::Shark_Bite", "" {
+	AnimationLayer: 76098759, "AnimLayer::Shark_Bite", "" {
 	}
-	AnimationCurveNode: 72406973, "AnimCurveNode::Shark_Bite.R", "" {
+	AnimationCurveNode: 71771209, "AnimCurveNode::Shark_Bite.R", "" {
 		Properties70:  {
 			P: "d|X", "Number", "", "A",1
 			P: "d|Y", "Number", "", "A",1
 			P: "d|Z", "Number", "", "A",1
 		}
 	}
-	AnimationCurve: 78066588, "AnimCurve::Shark_Bite.RX", "" {
+	AnimationCurve: 73674783, "AnimCurve::Shark_Bite.RX", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *16 {
@@ -2479,7 +2479,7 @@ Objects:  {
 			a: 16
 		}
 	}
-	AnimationCurve: 74571437, "AnimCurve::Shark_Bite.RY", "" {
+	AnimationCurve: 72970951, "AnimCurve::Shark_Bite.RY", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *16 {
@@ -2498,7 +2498,7 @@ Objects:  {
 			a: 16
 		}
 	}
-	AnimationCurve: 71890829, "AnimCurve::Shark_Bite.RZ", "" {
+	AnimationCurve: 78625839, "AnimCurve::Shark_Bite.RZ", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *16 {
@@ -2517,14 +2517,14 @@ Objects:  {
 			a: 16
 		}
 	}
-	AnimationCurveNode: 79505291, "AnimCurveNode::Shark_Bite.R", "" {
+	AnimationCurveNode: 74044047, "AnimCurveNode::Shark_Bite.R", "" {
 		Properties70:  {
 			P: "d|X", "Number", "", "A",1
 			P: "d|Y", "Number", "", "A",1
 			P: "d|Z", "Number", "", "A",1
 		}
 	}
-	AnimationCurve: 77047616, "AnimCurve::Shark_Bite.RX", "" {
+	AnimationCurve: 77600779, "AnimCurve::Shark_Bite.RX", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *16 {
@@ -2543,7 +2543,7 @@ Objects:  {
 			a: 16
 		}
 	}
-	AnimationCurve: 79438767, "AnimCurve::Shark_Bite.RY", "" {
+	AnimationCurve: 74284334, "AnimCurve::Shark_Bite.RY", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *16 {
@@ -2562,7 +2562,7 @@ Objects:  {
 			a: 16
 		}
 	}
-	AnimationCurve: 75665545, "AnimCurve::Shark_Bite.RZ", "" {
+	AnimationCurve: 78612977, "AnimCurve::Shark_Bite.RZ", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *16 {
@@ -2581,14 +2581,14 @@ Objects:  {
 			a: 16
 		}
 	}
-	AnimationCurveNode: 78430978, "AnimCurveNode::Shark_Bite.R", "" {
+	AnimationCurveNode: 75780915, "AnimCurveNode::Shark_Bite.R", "" {
 		Properties70:  {
 			P: "d|X", "Number", "", "A",1
 			P: "d|Y", "Number", "", "A",1
 			P: "d|Z", "Number", "", "A",1
 		}
 	}
-	AnimationCurve: 77341071, "AnimCurve::Shark_Bite.RX", "" {
+	AnimationCurve: 77935983, "AnimCurve::Shark_Bite.RX", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *16 {
@@ -2607,7 +2607,7 @@ Objects:  {
 			a: 16
 		}
 	}
-	AnimationCurve: 73496364, "AnimCurve::Shark_Bite.RY", "" {
+	AnimationCurve: 73206986, "AnimCurve::Shark_Bite.RY", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *16 {
@@ -2626,7 +2626,7 @@ Objects:  {
 			a: 16
 		}
 	}
-	AnimationCurve: 71166100, "AnimCurve::Shark_Bite.RZ", "" {
+	AnimationCurve: 70678770, "AnimCurve::Shark_Bite.RZ", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *16 {
@@ -2645,14 +2645,14 @@ Objects:  {
 			a: 16
 		}
 	}
-	AnimationCurveNode: 77251008, "AnimCurveNode::Shark_Bite.R", "" {
+	AnimationCurveNode: 79887915, "AnimCurveNode::Shark_Bite.R", "" {
 		Properties70:  {
 			P: "d|X", "Number", "", "A",1
 			P: "d|Y", "Number", "", "A",1
 			P: "d|Z", "Number", "", "A",1
 		}
 	}
-	AnimationCurve: 73577629, "AnimCurve::Shark_Bite.RX", "" {
+	AnimationCurve: 73606844, "AnimCurve::Shark_Bite.RX", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *16 {
@@ -2671,7 +2671,7 @@ Objects:  {
 			a: 16
 		}
 	}
-	AnimationCurve: 72064266, "AnimCurve::Shark_Bite.RY", "" {
+	AnimationCurve: 75270276, "AnimCurve::Shark_Bite.RY", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *16 {
@@ -2690,7 +2690,7 @@ Objects:  {
 			a: 16
 		}
 	}
-	AnimationCurve: 71517195, "AnimCurve::Shark_Bite.RZ", "" {
+	AnimationCurve: 75878546, "AnimCurve::Shark_Bite.RZ", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *16 {
@@ -2709,14 +2709,14 @@ Objects:  {
 			a: 16
 		}
 	}
-	AnimationCurveNode: 75148992, "AnimCurveNode::Shark_Bite.R", "" {
+	AnimationCurveNode: 71123259, "AnimCurveNode::Shark_Bite.R", "" {
 		Properties70:  {
 			P: "d|X", "Number", "", "A",1
 			P: "d|Y", "Number", "", "A",1
 			P: "d|Z", "Number", "", "A",1
 		}
 	}
-	AnimationCurve: 72232069, "AnimCurve::Shark_Bite.RX", "" {
+	AnimationCurve: 76437861, "AnimCurve::Shark_Bite.RX", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *16 {
@@ -2735,7 +2735,7 @@ Objects:  {
 			a: 16
 		}
 	}
-	AnimationCurve: 71245379, "AnimCurve::Shark_Bite.RY", "" {
+	AnimationCurve: 73327400, "AnimCurve::Shark_Bite.RY", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *16 {
@@ -2754,7 +2754,7 @@ Objects:  {
 			a: 16
 		}
 	}
-	AnimationCurve: 71703874, "AnimCurve::Shark_Bite.RZ", "" {
+	AnimationCurve: 75494280, "AnimCurve::Shark_Bite.RZ", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *16 {
@@ -2773,14 +2773,14 @@ Objects:  {
 			a: 16
 		}
 	}
-	AnimationCurveNode: 74331736, "AnimCurveNode::Shark_Bite.R", "" {
+	AnimationCurveNode: 72900629, "AnimCurveNode::Shark_Bite.R", "" {
 		Properties70:  {
 			P: "d|X", "Number", "", "A",1
 			P: "d|Y", "Number", "", "A",1
 			P: "d|Z", "Number", "", "A",1
 		}
 	}
-	AnimationCurve: 78786558, "AnimCurve::Shark_Bite.RX", "" {
+	AnimationCurve: 76333306, "AnimCurve::Shark_Bite.RX", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *16 {
@@ -2799,7 +2799,7 @@ Objects:  {
 			a: 16
 		}
 	}
-	AnimationCurve: 76268649, "AnimCurve::Shark_Bite.RY", "" {
+	AnimationCurve: 73679550, "AnimCurve::Shark_Bite.RY", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *16 {
@@ -2818,7 +2818,7 @@ Objects:  {
 			a: 16
 		}
 	}
-	AnimationCurve: 72634169, "AnimCurve::Shark_Bite.RZ", "" {
+	AnimationCurve: 74944479, "AnimCurve::Shark_Bite.RZ", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *16 {
@@ -2837,29 +2837,29 @@ Objects:  {
 			a: 16
 		}
 	}
-	AnimationStack: 75507571, "AnimStack::Shark_Crunch", "" {
+	AnimationStack: 76244115, "AnimStack::Shark_Crunch", "" {
 		Properties70:  {
 			P: "LocalStop", "KTime", "Time", "",23093079000
 			P: "ReferenceStop", "KTime", "Time", "",23093079000
 		}
 	}
-	AnimationLayer: 79765792, "AnimLayer::Shark_Crunch", "" {
+	AnimationLayer: 71567356, "AnimLayer::Shark_Crunch", "" {
 	}
-	AnimationCurveNode: 74149579, "AnimCurveNode::Shark_Crunch.R", "" {
+	AnimationCurveNode: 75442167, "AnimCurveNode::Shark_Crunch.R", "" {
 		Properties70:  {
 			P: "d|X", "Number", "", "A",1
 			P: "d|Y", "Number", "", "A",1
 			P: "d|Z", "Number", "", "A",1
 		}
 	}
-	AnimationCurve: 78724505, "AnimCurve::Shark_Crunch.RX", "" {
+	AnimationCurve: 79411530, "AnimCurve::Shark_Crunch.RX", "" {
 		Default: 0
 		KeyVer: 4008
-		KeyTime: *4 {
-			a: 0,11546539008,13470962688,23093078016
+		KeyTime: *5 {
+			a: 0,5773269504,11546539008,13471116288,23093078016
 		}
-		KeyValueFloat: *4 {
-			a: 0,-90,0,0
+		KeyValueFloat: *5 {
+			a: 0,-85,-90,0,0
 		}
 		KeyAttrFlags: *1 {
 			a: 24836
@@ -2868,17 +2868,17 @@ Objects:  {
 			a: 0,0,255790911,0
 		}
 		KeyAttrRefCount: *1 {
-			a: 4
+			a: 5
 		}
 	}
-	AnimationCurve: 70917264, "AnimCurve::Shark_Crunch.RY", "" {
+	AnimationCurve: 75983173, "AnimCurve::Shark_Crunch.RY", "" {
 		Default: 0
 		KeyVer: 4008
-		KeyTime: *4 {
-			a: 0,11546539008,13470962688,23093078016
+		KeyTime: *5 {
+			a: 0,5773269504,11546539008,13471116288,23093078016
 		}
-		KeyValueFloat: *4 {
-			a: 0,0,0,0
+		KeyValueFloat: *5 {
+			a: 0,0,0,0,0
 		}
 		KeyAttrFlags: *1 {
 			a: 24836
@@ -2887,17 +2887,17 @@ Objects:  {
 			a: 0,0,255790911,0
 		}
 		KeyAttrRefCount: *1 {
-			a: 4
+			a: 5
 		}
 	}
-	AnimationCurve: 70124048, "AnimCurve::Shark_Crunch.RZ", "" {
+	AnimationCurve: 76390928, "AnimCurve::Shark_Crunch.RZ", "" {
 		Default: 0
 		KeyVer: 4008
-		KeyTime: *4 {
-			a: 0,11546539008,13470962688,23093078016
+		KeyTime: *5 {
+			a: 0,5773269504,11546539008,13471116288,23093078016
 		}
-		KeyValueFloat: *4 {
-			a: 0,0,0,0
+		KeyValueFloat: *5 {
+			a: 0,0,0,0,0
 		}
 		KeyAttrFlags: *1 {
 			a: 24836
@@ -2906,24 +2906,24 @@ Objects:  {
 			a: 0,0,255790911,0
 		}
 		KeyAttrRefCount: *1 {
-			a: 4
+			a: 5
 		}
 	}
-	AnimationCurveNode: 72540635, "AnimCurveNode::Shark_Crunch.P", "" {
+	AnimationCurveNode: 78387647, "AnimCurveNode::Shark_Crunch.R", "" {
 		Properties70:  {
 			P: "d|X", "Number", "", "A",1
 			P: "d|Y", "Number", "", "A",1
 			P: "d|Z", "Number", "", "A",1
 		}
 	}
-	AnimationCurve: 74453517, "AnimCurve::Shark_Crunch.PX", "" {
+	AnimationCurve: 78432151, "AnimCurve::Shark_Crunch.RX", "" {
 		Default: 0
 		KeyVer: 4008
-		KeyTime: *4 {
-			a: 11546539008,13470962688,15395386368,21168656384
+		KeyTime: *5 {
+			a: 0,5773269504,11546539008,13471116288,23093078016
 		}
-		KeyValueFloat: *4 {
-			a: 0,0,0,0
+		KeyValueFloat: *5 {
+			a: -15,15,20,-15,-15
 		}
 		KeyAttrFlags: *1 {
 			a: 24836
@@ -2932,17 +2932,17 @@ Objects:  {
 			a: 0,0,255790911,0
 		}
 		KeyAttrRefCount: *1 {
-			a: 4
+			a: 5
 		}
 	}
-	AnimationCurve: 75597690, "AnimCurve::Shark_Crunch.PY", "" {
+	AnimationCurve: 76994297, "AnimCurve::Shark_Crunch.RY", "" {
 		Default: 0
 		KeyVer: 4008
-		KeyTime: *4 {
-			a: 11546539008,13470962688,15395386368,21168656384
+		KeyTime: *5 {
+			a: 0,5773269504,11546539008,13471116288,23093078016
 		}
-		KeyValueFloat: *4 {
-			a: 20.3125,17.1875,21.875,20.3125
+		KeyValueFloat: *5 {
+			a: 0,0,0,0,0
 		}
 		KeyAttrFlags: *1 {
 			a: 24836
@@ -2951,17 +2951,17 @@ Objects:  {
 			a: 0,0,255790911,0
 		}
 		KeyAttrRefCount: *1 {
-			a: 4
+			a: 5
 		}
 	}
-	AnimationCurve: 76512603, "AnimCurve::Shark_Crunch.PZ", "" {
+	AnimationCurve: 79102834, "AnimCurve::Shark_Crunch.RZ", "" {
 		Default: 0
 		KeyVer: 4008
-		KeyTime: *4 {
-			a: 11546539008,13470962688,15395386368,21168656384
+		KeyTime: *5 {
+			a: 0,5773269504,11546539008,13471116288,23093078016
 		}
-		KeyValueFloat: *4 {
-			a: -1.5625,-1.5625,-1.5625,-1.5625
+		KeyValueFloat: *5 {
+			a: 0,0,0,0,0
 		}
 		KeyAttrFlags: *1 {
 			a: 24836
@@ -2970,89 +2970,25 @@ Objects:  {
 			a: 0,0,255790911,0
 		}
 		KeyAttrRefCount: *1 {
-			a: 4
+			a: 5
 		}
 	}
-	AnimationCurveNode: 71636748, "AnimCurveNode::Shark_Crunch.R", "" {
-		Properties70:  {
-			P: "d|X", "Number", "", "A",1
-			P: "d|Y", "Number", "", "A",1
-			P: "d|Z", "Number", "", "A",1
-		}
-	}
-	AnimationCurve: 74477350, "AnimCurve::Shark_Crunch.RX", "" {
-		Default: 0
-		KeyVer: 4008
-		KeyTime: *4 {
-			a: 0,11546539008,13470962688,23093078016
-		}
-		KeyValueFloat: *4 {
-			a: -15,15,-15,-15
-		}
-		KeyAttrFlags: *1 {
-			a: 24836
-		}
-		KeyAttrDataFloat: *4 {
-			a: 0,0,255790911,0
-		}
-		KeyAttrRefCount: *1 {
-			a: 4
-		}
-	}
-	AnimationCurve: 70787289, "AnimCurve::Shark_Crunch.RY", "" {
-		Default: 0
-		KeyVer: 4008
-		KeyTime: *4 {
-			a: 0,11546539008,13470962688,23093078016
-		}
-		KeyValueFloat: *4 {
-			a: 0,0,0,0
-		}
-		KeyAttrFlags: *1 {
-			a: 24836
-		}
-		KeyAttrDataFloat: *4 {
-			a: 0,0,255790911,0
-		}
-		KeyAttrRefCount: *1 {
-			a: 4
-		}
-	}
-	AnimationCurve: 73458022, "AnimCurve::Shark_Crunch.RZ", "" {
-		Default: 0
-		KeyVer: 4008
-		KeyTime: *4 {
-			a: 0,11546539008,13470962688,23093078016
-		}
-		KeyValueFloat: *4 {
-			a: 0,0,0,0
-		}
-		KeyAttrFlags: *1 {
-			a: 24836
-		}
-		KeyAttrDataFloat: *4 {
-			a: 0,0,255790911,0
-		}
-		KeyAttrRefCount: *1 {
-			a: 4
-		}
-	}
-	AnimationStack: 77716233, "AnimStack::Shark_Blink", "" {
+	AnimationStack: 72779030, "AnimStack::Shark_Blink", "" {
 		Properties70:  {
 			P: "LocalStop", "KTime", "Time", "",7697846954
 			P: "ReferenceStop", "KTime", "Time", "",7697846954
 		}
 	}
-	AnimationLayer: 76828865, "AnimLayer::Shark_Blink", "" {
+	AnimationLayer: 71471626, "AnimLayer::Shark_Blink", "" {
 	}
-	AnimationCurveNode: 75167897, "AnimCurveNode::Shark_Blink.P", "" {
+	AnimationCurveNode: 76254970, "AnimCurveNode::Shark_Blink.P", "" {
 		Properties70:  {
 			P: "d|X", "Number", "", "A",1
 			P: "d|Y", "Number", "", "A",1
 			P: "d|Z", "Number", "", "A",1
 		}
 	}
-	AnimationCurve: 70490675, "AnimCurve::Shark_Blink.PX", "" {
+	AnimationCurve: 76568508, "AnimCurve::Shark_Blink.PX", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *3 {
@@ -3071,7 +3007,7 @@ Objects:  {
 			a: 3
 		}
 	}
-	AnimationCurve: 79932738, "AnimCurve::Shark_Blink.PY", "" {
+	AnimationCurve: 77991014, "AnimCurve::Shark_Blink.PY", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *3 {
@@ -3090,7 +3026,7 @@ Objects:  {
 			a: 3
 		}
 	}
-	AnimationCurve: 75548877, "AnimCurve::Shark_Blink.PZ", "" {
+	AnimationCurve: 73734567, "AnimCurve::Shark_Blink.PZ", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *3 {
@@ -3109,14 +3045,14 @@ Objects:  {
 			a: 3
 		}
 	}
-	AnimationCurveNode: 79502487, "AnimCurveNode::Shark_Blink.P", "" {
+	AnimationCurveNode: 74395946, "AnimCurveNode::Shark_Blink.P", "" {
 		Properties70:  {
 			P: "d|X", "Number", "", "A",1
 			P: "d|Y", "Number", "", "A",1
 			P: "d|Z", "Number", "", "A",1
 		}
 	}
-	AnimationCurve: 77865721, "AnimCurve::Shark_Blink.PX", "" {
+	AnimationCurve: 79295042, "AnimCurve::Shark_Blink.PX", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *3 {
@@ -3135,7 +3071,7 @@ Objects:  {
 			a: 3
 		}
 	}
-	AnimationCurve: 78929663, "AnimCurve::Shark_Blink.PY", "" {
+	AnimationCurve: 76566378, "AnimCurve::Shark_Blink.PY", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *3 {
@@ -3154,7 +3090,7 @@ Objects:  {
 			a: 3
 		}
 	}
-	AnimationCurve: 75970945, "AnimCurve::Shark_Blink.PZ", "" {
+	AnimationCurve: 74379436, "AnimCurve::Shark_Blink.PZ", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *3 {
@@ -3173,22 +3109,22 @@ Objects:  {
 			a: 3
 		}
 	}
-	AnimationStack: 75522186, "AnimStack::Shark_Hurt", "" {
+	AnimationStack: 77121168, "AnimStack::Shark_Hurt", "" {
 		Properties70:  {
 			P: "LocalStop", "KTime", "Time", "",23093079000
 			P: "ReferenceStop", "KTime", "Time", "",23093079000
 		}
 	}
-	AnimationLayer: 78990762, "AnimLayer::Shark_Hurt", "" {
+	AnimationLayer: 74789767, "AnimLayer::Shark_Hurt", "" {
 	}
-	AnimationCurveNode: 79533434, "AnimCurveNode::Shark_Hurt.R", "" {
+	AnimationCurveNode: 72975134, "AnimCurveNode::Shark_Hurt.R", "" {
 		Properties70:  {
 			P: "d|X", "Number", "", "A",1
 			P: "d|Y", "Number", "", "A",1
 			P: "d|Z", "Number", "", "A",1
 		}
 	}
-	AnimationCurve: 73125741, "AnimCurve::Shark_Hurt.RX", "" {
+	AnimationCurve: 76639657, "AnimCurve::Shark_Hurt.RX", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *10 {
@@ -3207,7 +3143,7 @@ Objects:  {
 			a: 10
 		}
 	}
-	AnimationCurve: 78946430, "AnimCurve::Shark_Hurt.RY", "" {
+	AnimationCurve: 75898630, "AnimCurve::Shark_Hurt.RY", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *10 {
@@ -3226,7 +3162,7 @@ Objects:  {
 			a: 10
 		}
 	}
-	AnimationCurve: 72264449, "AnimCurve::Shark_Hurt.RZ", "" {
+	AnimationCurve: 70877620, "AnimCurve::Shark_Hurt.RZ", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *10 {
@@ -3245,14 +3181,14 @@ Objects:  {
 			a: 10
 		}
 	}
-	AnimationCurveNode: 77052535, "AnimCurveNode::Shark_Hurt.R", "" {
+	AnimationCurveNode: 79912941, "AnimCurveNode::Shark_Hurt.R", "" {
 		Properties70:  {
 			P: "d|X", "Number", "", "A",1
 			P: "d|Y", "Number", "", "A",1
 			P: "d|Z", "Number", "", "A",1
 		}
 	}
-	AnimationCurve: 70969892, "AnimCurve::Shark_Hurt.RX", "" {
+	AnimationCurve: 79649494, "AnimCurve::Shark_Hurt.RX", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *10 {
@@ -3271,7 +3207,7 @@ Objects:  {
 			a: 10
 		}
 	}
-	AnimationCurve: 72601883, "AnimCurve::Shark_Hurt.RY", "" {
+	AnimationCurve: 70545366, "AnimCurve::Shark_Hurt.RY", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *10 {
@@ -3290,7 +3226,7 @@ Objects:  {
 			a: 10
 		}
 	}
-	AnimationCurve: 79522348, "AnimCurve::Shark_Hurt.RZ", "" {
+	AnimationCurve: 74198141, "AnimCurve::Shark_Hurt.RZ", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *10 {
@@ -3309,14 +3245,14 @@ Objects:  {
 			a: 10
 		}
 	}
-	AnimationCurveNode: 70583161, "AnimCurveNode::Shark_Hurt.R", "" {
+	AnimationCurveNode: 79057802, "AnimCurveNode::Shark_Hurt.R", "" {
 		Properties70:  {
 			P: "d|X", "Number", "", "A",1
 			P: "d|Y", "Number", "", "A",1
 			P: "d|Z", "Number", "", "A",1
 		}
 	}
-	AnimationCurve: 71950361, "AnimCurve::Shark_Hurt.RX", "" {
+	AnimationCurve: 77495275, "AnimCurve::Shark_Hurt.RX", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *10 {
@@ -3335,7 +3271,7 @@ Objects:  {
 			a: 10
 		}
 	}
-	AnimationCurve: 75676069, "AnimCurve::Shark_Hurt.RY", "" {
+	AnimationCurve: 72596100, "AnimCurve::Shark_Hurt.RY", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *10 {
@@ -3354,7 +3290,7 @@ Objects:  {
 			a: 10
 		}
 	}
-	AnimationCurve: 79317066, "AnimCurve::Shark_Hurt.RZ", "" {
+	AnimationCurve: 76100033, "AnimCurve::Shark_Hurt.RZ", "" {
 		Default: 0
 		KeyVer: 4008
 		KeyTime: *10 {
@@ -3381,574 +3317,559 @@ Objects:  {
 Connections:  {
 
 	;Model::shark, Model::RootNode
-	C: "OO",74548316,0
+	C: "OO",79671160,0
 
 	;Model::jaw, Model::head
-	C: "OO",78891020,74521650
+	C: "OO",71902170,74037946
 
 	;Model::tail, Model::body
-	C: "OO",72217607,73035845
+	C: "OO",77975918,76925155
 
 	;Model::dorsal_fin, Model::body
-	C: "OO",75985860,73035845
+	C: "OO",72737023,76925155
 
 	;Model::tail2, Model::tail
-	C: "OO",75497567,72217607
+	C: "OO",79925101,77975918
 
 	;Model::caudal_fin, Model::tail2
-	C: "OO",78376478,75497567
+	C: "OO",72241875,79925101
 
 	;Model::body, Model::shark
-	C: "OO",73035845,74548316
+	C: "OO",76925155,79671160
 
 	;Model::head, Model::body
-	C: "OO",74521650,73035845
+	C: "OO",74037946,76925155
 
 	;Model::pectoral_fin_right, Model::body
-	C: "OO",71303705,73035845
+	C: "OO",73022110,76925155
 
 	;Model::pectoral_fin_left, Model::body
-	C: "OO",73782281,73035845
+	C: "OO",71263016,76925155
 
 	;Model::teeth_bottom, Model::jaw
-	C: "OO",74395028,78891020
+	C: "OO",76212257,71902170
 
 	;Model::teeth_top, Model::head
-	C: "OO",71593224,74521650
+	C: "OO",75807489,74037946
 
 	;Model::eyelid_right, Model::head
-	C: "OO",76762427,74521650
+	C: "OO",72172266,74037946
 
 	;Model::eyelid_left, Model::head
-	C: "OO",73615288,74521650
+	C: "OO",77608118,74037946
 
 	;Model::body_1, Model::body
-	C: "OO",76146702,73035845
+	C: "OO",70470705,76925155
 
 	;Geometry::body_1, Model::body_1
-	C: "OO",78582187,76146702
+	C: "OO",78658164,70470705
 
 	;Material::Shark.png, Model::body_1
-	C: "OO",74456729,76146702
+	C: "OO",75319829,70470705
 
 	;Model::tail_1, Model::tail
-	C: "OO",73503225,72217607
+	C: "OO",70775904,77975918
 
 	;Geometry::tail_1, Model::tail_1
-	C: "OO",70671319,73503225
+	C: "OO",71905089,70775904
 
 	;Material::Shark.png, Model::tail_1
-	C: "OO",74456729,73503225
+	C: "OO",75319829,70775904
 
 	;Model::dorsal_fin_1, Model::dorsal_fin
-	C: "OO",75065417,75985860
+	C: "OO",72377006,72737023
 
 	;Geometry::dorsal_fin_1, Model::dorsal_fin_1
-	C: "OO",77012905,75065417
+	C: "OO",73618103,72377006
 
 	;Material::Shark.png, Model::dorsal_fin_1
-	C: "OO",74456729,75065417
+	C: "OO",75319829,72377006
 
 	;Model::dorsal_fin_2, Model::dorsal_fin
-	C: "OO",78151897,75985860
+	C: "OO",77734160,72737023
 
 	;Geometry::dorsal_fin_2, Model::dorsal_fin_2
-	C: "OO",75561085,78151897
+	C: "OO",71954619,77734160
 
 	;Material::Shark.png, Model::dorsal_fin_2
-	C: "OO",74456729,78151897
+	C: "OO",75319829,77734160
 
 	;Model::jaw_1, Model::jaw
-	C: "OO",78289825,78891020
+	C: "OO",76920447,71902170
 
 	;Geometry::jaw_1, Model::jaw_1
-	C: "OO",73545323,78289825
+	C: "OO",70839782,76920447
 
 	;Material::Shark.png, Model::jaw_1
-	C: "OO",74456729,78289825
+	C: "OO",75319829,76920447
 
 	;Model::tail2_1, Model::tail2
-	C: "OO",75685160,75497567
+	C: "OO",71592278,79925101
 
 	;Geometry::tail2_1, Model::tail2_1
-	C: "OO",74469429,75685160
+	C: "OO",72432410,71592278
 
 	;Material::Shark.png, Model::tail2_1
-	C: "OO",74456729,75685160
+	C: "OO",75319829,71592278
 
 	;Model::head_1, Model::head
-	C: "OO",79790371,74521650
+	C: "OO",72150138,74037946
 
 	;Geometry::head_1, Model::head_1
-	C: "OO",74331169,79790371
+	C: "OO",70394817,72150138
 
 	;Material::Shark.png, Model::head_1
-	C: "OO",74456729,79790371
+	C: "OO",75319829,72150138
 
 	;Model::caudal_fin_1, Model::caudal_fin
-	C: "OO",74403804,78376478
+	C: "OO",70796722,72241875
 
 	;Geometry::caudal_fin_1, Model::caudal_fin_1
-	C: "OO",74315402,74403804
+	C: "OO",72480041,70796722
 
 	;Material::Shark.png, Model::caudal_fin_1
-	C: "OO",74456729,74403804
+	C: "OO",75319829,70796722
 
 	;Model::caudal_fin_2, Model::caudal_fin
-	C: "OO",79772735,78376478
+	C: "OO",77067074,72241875
 
 	;Geometry::caudal_fin_2, Model::caudal_fin_2
-	C: "OO",79916392,79772735
+	C: "OO",79173198,77067074
 
 	;Material::Shark.png, Model::caudal_fin_2
-	C: "OO",74456729,79772735
+	C: "OO",75319829,77067074
 
 	;Model::pectoral_fin_right_1, Model::pectoral_fin_right
-	C: "OO",79951268,71303705
+	C: "OO",70525166,73022110
 
 	;Geometry::pectoral_fin_right_1, Model::pectoral_fin_right_1
-	C: "OO",77904749,79951268
+	C: "OO",75309677,70525166
 
 	;Material::Shark.png, Model::pectoral_fin_right_1
-	C: "OO",74456729,79951268
+	C: "OO",75319829,70525166
 
 	;Model::pectoral_fin_right_2, Model::pectoral_fin_right
-	C: "OO",78183472,71303705
+	C: "OO",71801377,73022110
 
 	;Geometry::pectoral_fin_right_2, Model::pectoral_fin_right_2
-	C: "OO",70174697,78183472
+	C: "OO",79521432,71801377
 
 	;Material::Shark.png, Model::pectoral_fin_right_2
-	C: "OO",74456729,78183472
+	C: "OO",75319829,71801377
 
 	;Model::pectoral_fin_left_1, Model::pectoral_fin_left
-	C: "OO",77394003,73782281
+	C: "OO",79816135,71263016
 
 	;Geometry::pectoral_fin_left_1, Model::pectoral_fin_left_1
-	C: "OO",79395082,77394003
+	C: "OO",79915230,79816135
 
 	;Material::Shark.png, Model::pectoral_fin_left_1
-	C: "OO",74456729,77394003
+	C: "OO",75319829,79816135
 
 	;Model::pectoral_fin_left_2, Model::pectoral_fin_left
-	C: "OO",74138851,73782281
+	C: "OO",73568774,71263016
 
 	;Geometry::pectoral_fin_left_2, Model::pectoral_fin_left_2
-	C: "OO",77666851,74138851
+	C: "OO",77138721,73568774
 
 	;Material::Shark.png, Model::pectoral_fin_left_2
-	C: "OO",74456729,74138851
+	C: "OO",75319829,73568774
 
 	;Model::teeth_bottom_1, Model::teeth_bottom
-	C: "OO",73661405,74395028
+	C: "OO",73786285,76212257
 
 	;Geometry::teeth_bottom_1, Model::teeth_bottom_1
-	C: "OO",78170709,73661405
+	C: "OO",73040708,73786285
 
 	;Material::Shark.png, Model::teeth_bottom_1
-	C: "OO",74456729,73661405
+	C: "OO",75319829,73786285
 
 	;Model::teeth_bottom_2, Model::teeth_bottom
-	C: "OO",73040370,74395028
+	C: "OO",71360017,76212257
 
 	;Geometry::teeth_bottom_2, Model::teeth_bottom_2
-	C: "OO",76272194,73040370
+	C: "OO",71635015,71360017
 
 	;Material::Shark.png, Model::teeth_bottom_2
-	C: "OO",74456729,73040370
+	C: "OO",75319829,71360017
 
 	;Model::teeth_bottom_3, Model::teeth_bottom
-	C: "OO",72509080,74395028
+	C: "OO",77117539,76212257
 
 	;Geometry::teeth_bottom_3, Model::teeth_bottom_3
-	C: "OO",79464233,72509080
+	C: "OO",72121267,77117539
 
 	;Material::Shark.png, Model::teeth_bottom_3
-	C: "OO",74456729,72509080
+	C: "OO",75319829,77117539
 
 	;Model::jaw_2, Model::jaw
-	C: "OO",78597149,78891020
+	C: "OO",79962379,71902170
 
 	;Geometry::jaw_2, Model::jaw_2
-	C: "OO",73152219,78597149
+	C: "OO",73749717,79962379
 
 	;Material::Shark.png, Model::jaw_2
-	C: "OO",74456729,78597149
+	C: "OO",75319829,79962379
 
 	;Model::teeth_top_1, Model::teeth_top
-	C: "OO",76595076,71593224
+	C: "OO",77861461,75807489
 
 	;Geometry::teeth_top_1, Model::teeth_top_1
-	C: "OO",78756077,76595076
+	C: "OO",74868403,77861461
 
 	;Material::Shark.png, Model::teeth_top_1
-	C: "OO",74456729,76595076
+	C: "OO",75319829,77861461
 
 	;Model::teeth_top_2, Model::teeth_top
-	C: "OO",70530140,71593224
+	C: "OO",71454458,75807489
 
 	;Geometry::teeth_top_2, Model::teeth_top_2
-	C: "OO",71857741,70530140
+	C: "OO",71466865,71454458
 
 	;Material::Shark.png, Model::teeth_top_2
-	C: "OO",74456729,70530140
+	C: "OO",75319829,71454458
 
 	;Model::teeth_top_3, Model::teeth_top
-	C: "OO",73103196,71593224
+	C: "OO",79346251,75807489
 
 	;Geometry::teeth_top_3, Model::teeth_top_3
-	C: "OO",78541252,73103196
+	C: "OO",75808068,79346251
 
 	;Material::Shark.png, Model::teeth_top_3
-	C: "OO",74456729,73103196
+	C: "OO",75319829,79346251
 
 	;Model::head_2, Model::head
-	C: "OO",75706860,74521650
+	C: "OO",71812361,74037946
 
 	;Geometry::head_2, Model::head_2
-	C: "OO",70358666,75706860
+	C: "OO",76473184,71812361
 
 	;Material::Shark.png, Model::head_2
-	C: "OO",74456729,75706860
+	C: "OO",75319829,71812361
 
 	;Model::eyelid_right_1, Model::eyelid_right
-	C: "OO",74992051,76762427
+	C: "OO",73657774,72172266
 
 	;Geometry::eyelid_right_1, Model::eyelid_right_1
-	C: "OO",77208631,74992051
+	C: "OO",71588842,73657774
 
 	;Material::Shark.png, Model::eyelid_right_1
-	C: "OO",74456729,74992051
+	C: "OO",75319829,73657774
 
 	;Model::eyelid_left_1, Model::eyelid_left
-	C: "OO",79864442,73615288
+	C: "OO",77914841,77608118
 
 	;Geometry::eyelid_left_1, Model::eyelid_left_1
-	C: "OO",70553712,79864442
+	C: "OO",70327154,77914841
 
 	;Material::Shark.png, Model::eyelid_left_1
-	C: "OO",74456729,79864442
+	C: "OO",75319829,77914841
 
 	;Texture::Shark.png, Material::Shark.png
-	C: "OP",72004792,74456729, "DiffuseColor"
+	C: "OP",75285814,75319829, "DiffuseColor"
 
 	;Video::Shark.png, Texture::Shark.png
-	C: "OO",73280961,72004792
+	C: "OO",76044696,75285814
 
 	;AnimLayer::Shark_Swim, AnimStack::Shark_Swim
-	C: "OO",72129411,70991152
+	C: "OO",74426637,79870439
 
 	;AnimCurveNode::Shark_Swim.R, Model::jaw
-	C: "OP",76514492,78891020, "Lcl Rotation"
+	C: "OP",72783566,71902170, "Lcl Rotation"
 
 	;AnimCurveNode::Shark_Swim.R, AnimLayer::Shark_Swim
-	C: "OO",76514492,72129411
+	C: "OO",72783566,74426637
 
 	;AnimCurve::Shark_Swim.RX, AnimCurveNode::Shark_Swim.R
-	C: "OP",79243119,76514492, "d|X"
+	C: "OP",74158767,72783566, "d|X"
 
 	;AnimCurve::Shark_Swim.RY, AnimCurveNode::Shark_Swim.R
-	C: "OP",73919809,76514492, "d|Y"
+	C: "OP",71284794,72783566, "d|Y"
 
 	;AnimCurve::Shark_Swim.RZ, AnimCurveNode::Shark_Swim.R
-	C: "OP",72082940,76514492, "d|Z"
+	C: "OP",74905220,72783566, "d|Z"
 
 	;AnimCurveNode::Shark_Swim.R, Model::tail
-	C: "OP",70792887,72217607, "Lcl Rotation"
+	C: "OP",72288820,77975918, "Lcl Rotation"
 
 	;AnimCurveNode::Shark_Swim.R, AnimLayer::Shark_Swim
-	C: "OO",70792887,72129411
+	C: "OO",72288820,74426637
 
 	;AnimCurve::Shark_Swim.RX, AnimCurveNode::Shark_Swim.R
-	C: "OP",75580702,70792887, "d|X"
+	C: "OP",70153169,72288820, "d|X"
 
 	;AnimCurve::Shark_Swim.RY, AnimCurveNode::Shark_Swim.R
-	C: "OP",73819408,70792887, "d|Y"
+	C: "OP",79699204,72288820, "d|Y"
 
 	;AnimCurve::Shark_Swim.RZ, AnimCurveNode::Shark_Swim.R
-	C: "OP",74773925,70792887, "d|Z"
+	C: "OP",78414741,72288820, "d|Z"
 
 	;AnimCurveNode::Shark_Swim.R, Model::tail2
-	C: "OP",72263948,75497567, "Lcl Rotation"
+	C: "OP",76103685,79925101, "Lcl Rotation"
 
 	;AnimCurveNode::Shark_Swim.R, AnimLayer::Shark_Swim
-	C: "OO",72263948,72129411
+	C: "OO",76103685,74426637
 
 	;AnimCurve::Shark_Swim.RX, AnimCurveNode::Shark_Swim.R
-	C: "OP",72374532,72263948, "d|X"
+	C: "OP",79932523,76103685, "d|X"
 
 	;AnimCurve::Shark_Swim.RY, AnimCurveNode::Shark_Swim.R
-	C: "OP",71135798,72263948, "d|Y"
+	C: "OP",73950912,76103685, "d|Y"
 
 	;AnimCurve::Shark_Swim.RZ, AnimCurveNode::Shark_Swim.R
-	C: "OP",74790560,72263948, "d|Z"
+	C: "OP",71492868,76103685, "d|Z"
 
 	;AnimCurveNode::Shark_Swim.R, Model::caudal_fin
-	C: "OP",78280345,78376478, "Lcl Rotation"
+	C: "OP",76381449,72241875, "Lcl Rotation"
 
 	;AnimCurveNode::Shark_Swim.R, AnimLayer::Shark_Swim
-	C: "OO",78280345,72129411
+	C: "OO",76381449,74426637
 
 	;AnimCurve::Shark_Swim.RX, AnimCurveNode::Shark_Swim.R
-	C: "OP",71906259,78280345, "d|X"
+	C: "OP",73189340,76381449, "d|X"
 
 	;AnimCurve::Shark_Swim.RY, AnimCurveNode::Shark_Swim.R
-	C: "OP",72532342,78280345, "d|Y"
+	C: "OP",75846848,76381449, "d|Y"
 
 	;AnimCurve::Shark_Swim.RZ, AnimCurveNode::Shark_Swim.R
-	C: "OP",79862173,78280345, "d|Z"
+	C: "OP",76458070,76381449, "d|Z"
 
 	;AnimCurveNode::Shark_Swim.R, Model::body
-	C: "OP",72349328,73035845, "Lcl Rotation"
+	C: "OP",70025614,76925155, "Lcl Rotation"
 
 	;AnimCurveNode::Shark_Swim.R, AnimLayer::Shark_Swim
-	C: "OO",72349328,72129411
+	C: "OO",70025614,74426637
 
 	;AnimCurve::Shark_Swim.RX, AnimCurveNode::Shark_Swim.R
-	C: "OP",71615507,72349328, "d|X"
+	C: "OP",70373069,70025614, "d|X"
 
 	;AnimCurve::Shark_Swim.RY, AnimCurveNode::Shark_Swim.R
-	C: "OP",76726928,72349328, "d|Y"
+	C: "OP",73500049,70025614, "d|Y"
 
 	;AnimCurve::Shark_Swim.RZ, AnimCurveNode::Shark_Swim.R
-	C: "OP",74628528,72349328, "d|Z"
+	C: "OP",78904112,70025614, "d|Z"
 
 	;AnimCurveNode::Shark_Swim.R, Model::head
-	C: "OP",79110992,74521650, "Lcl Rotation"
+	C: "OP",72738469,74037946, "Lcl Rotation"
 
 	;AnimCurveNode::Shark_Swim.R, AnimLayer::Shark_Swim
-	C: "OO",79110992,72129411
+	C: "OO",72738469,74426637
 
 	;AnimCurve::Shark_Swim.RX, AnimCurveNode::Shark_Swim.R
-	C: "OP",79658728,79110992, "d|X"
+	C: "OP",73614867,72738469, "d|X"
 
 	;AnimCurve::Shark_Swim.RY, AnimCurveNode::Shark_Swim.R
-	C: "OP",78673851,79110992, "d|Y"
+	C: "OP",73039682,72738469, "d|Y"
 
 	;AnimCurve::Shark_Swim.RZ, AnimCurveNode::Shark_Swim.R
-	C: "OP",79087566,79110992, "d|Z"
+	C: "OP",70227017,72738469, "d|Z"
 
 	;AnimLayer::Shark_Bite, AnimStack::Shark_Bite
-	C: "OO",77324408,70358993
+	C: "OO",76098759,78416891
 
 	;AnimCurveNode::Shark_Bite.R, Model::jaw
-	C: "OP",72406973,78891020, "Lcl Rotation"
+	C: "OP",71771209,71902170, "Lcl Rotation"
 
 	;AnimCurveNode::Shark_Bite.R, AnimLayer::Shark_Bite
-	C: "OO",72406973,77324408
+	C: "OO",71771209,76098759
 
 	;AnimCurve::Shark_Bite.RX, AnimCurveNode::Shark_Bite.R
-	C: "OP",78066588,72406973, "d|X"
+	C: "OP",73674783,71771209, "d|X"
 
 	;AnimCurve::Shark_Bite.RY, AnimCurveNode::Shark_Bite.R
-	C: "OP",74571437,72406973, "d|Y"
+	C: "OP",72970951,71771209, "d|Y"
 
 	;AnimCurve::Shark_Bite.RZ, AnimCurveNode::Shark_Bite.R
-	C: "OP",71890829,72406973, "d|Z"
+	C: "OP",78625839,71771209, "d|Z"
 
 	;AnimCurveNode::Shark_Bite.R, Model::tail
-	C: "OP",79505291,72217607, "Lcl Rotation"
+	C: "OP",74044047,77975918, "Lcl Rotation"
 
 	;AnimCurveNode::Shark_Bite.R, AnimLayer::Shark_Bite
-	C: "OO",79505291,77324408
+	C: "OO",74044047,76098759
 
 	;AnimCurve::Shark_Bite.RX, AnimCurveNode::Shark_Bite.R
-	C: "OP",77047616,79505291, "d|X"
+	C: "OP",77600779,74044047, "d|X"
 
 	;AnimCurve::Shark_Bite.RY, AnimCurveNode::Shark_Bite.R
-	C: "OP",79438767,79505291, "d|Y"
+	C: "OP",74284334,74044047, "d|Y"
 
 	;AnimCurve::Shark_Bite.RZ, AnimCurveNode::Shark_Bite.R
-	C: "OP",75665545,79505291, "d|Z"
+	C: "OP",78612977,74044047, "d|Z"
 
 	;AnimCurveNode::Shark_Bite.R, Model::tail2
-	C: "OP",78430978,75497567, "Lcl Rotation"
+	C: "OP",75780915,79925101, "Lcl Rotation"
 
 	;AnimCurveNode::Shark_Bite.R, AnimLayer::Shark_Bite
-	C: "OO",78430978,77324408
+	C: "OO",75780915,76098759
 
 	;AnimCurve::Shark_Bite.RX, AnimCurveNode::Shark_Bite.R
-	C: "OP",77341071,78430978, "d|X"
+	C: "OP",77935983,75780915, "d|X"
 
 	;AnimCurve::Shark_Bite.RY, AnimCurveNode::Shark_Bite.R
-	C: "OP",73496364,78430978, "d|Y"
+	C: "OP",73206986,75780915, "d|Y"
 
 	;AnimCurve::Shark_Bite.RZ, AnimCurveNode::Shark_Bite.R
-	C: "OP",71166100,78430978, "d|Z"
+	C: "OP",70678770,75780915, "d|Z"
 
 	;AnimCurveNode::Shark_Bite.R, Model::caudal_fin
-	C: "OP",77251008,78376478, "Lcl Rotation"
+	C: "OP",79887915,72241875, "Lcl Rotation"
 
 	;AnimCurveNode::Shark_Bite.R, AnimLayer::Shark_Bite
-	C: "OO",77251008,77324408
+	C: "OO",79887915,76098759
 
 	;AnimCurve::Shark_Bite.RX, AnimCurveNode::Shark_Bite.R
-	C: "OP",73577629,77251008, "d|X"
+	C: "OP",73606844,79887915, "d|X"
 
 	;AnimCurve::Shark_Bite.RY, AnimCurveNode::Shark_Bite.R
-	C: "OP",72064266,77251008, "d|Y"
+	C: "OP",75270276,79887915, "d|Y"
 
 	;AnimCurve::Shark_Bite.RZ, AnimCurveNode::Shark_Bite.R
-	C: "OP",71517195,77251008, "d|Z"
+	C: "OP",75878546,79887915, "d|Z"
 
 	;AnimCurveNode::Shark_Bite.R, Model::body
-	C: "OP",75148992,73035845, "Lcl Rotation"
+	C: "OP",71123259,76925155, "Lcl Rotation"
 
 	;AnimCurveNode::Shark_Bite.R, AnimLayer::Shark_Bite
-	C: "OO",75148992,77324408
+	C: "OO",71123259,76098759
 
 	;AnimCurve::Shark_Bite.RX, AnimCurveNode::Shark_Bite.R
-	C: "OP",72232069,75148992, "d|X"
+	C: "OP",76437861,71123259, "d|X"
 
 	;AnimCurve::Shark_Bite.RY, AnimCurveNode::Shark_Bite.R
-	C: "OP",71245379,75148992, "d|Y"
+	C: "OP",73327400,71123259, "d|Y"
 
 	;AnimCurve::Shark_Bite.RZ, AnimCurveNode::Shark_Bite.R
-	C: "OP",71703874,75148992, "d|Z"
+	C: "OP",75494280,71123259, "d|Z"
 
 	;AnimCurveNode::Shark_Bite.R, Model::head
-	C: "OP",74331736,74521650, "Lcl Rotation"
+	C: "OP",72900629,74037946, "Lcl Rotation"
 
 	;AnimCurveNode::Shark_Bite.R, AnimLayer::Shark_Bite
-	C: "OO",74331736,77324408
+	C: "OO",72900629,76098759
 
 	;AnimCurve::Shark_Bite.RX, AnimCurveNode::Shark_Bite.R
-	C: "OP",78786558,74331736, "d|X"
+	C: "OP",76333306,72900629, "d|X"
 
 	;AnimCurve::Shark_Bite.RY, AnimCurveNode::Shark_Bite.R
-	C: "OP",76268649,74331736, "d|Y"
+	C: "OP",73679550,72900629, "d|Y"
 
 	;AnimCurve::Shark_Bite.RZ, AnimCurveNode::Shark_Bite.R
-	C: "OP",72634169,74331736, "d|Z"
+	C: "OP",74944479,72900629, "d|Z"
 
 	;AnimLayer::Shark_Crunch, AnimStack::Shark_Crunch
-	C: "OO",79765792,75507571
+	C: "OO",71567356,76244115
 
 	;AnimCurveNode::Shark_Crunch.R, Model::jaw
-	C: "OP",74149579,78891020, "Lcl Rotation"
+	C: "OP",75442167,71902170, "Lcl Rotation"
 
 	;AnimCurveNode::Shark_Crunch.R, AnimLayer::Shark_Crunch
-	C: "OO",74149579,79765792
+	C: "OO",75442167,71567356
 
 	;AnimCurve::Shark_Crunch.RX, AnimCurveNode::Shark_Crunch.R
-	C: "OP",78724505,74149579, "d|X"
+	C: "OP",79411530,75442167, "d|X"
 
 	;AnimCurve::Shark_Crunch.RY, AnimCurveNode::Shark_Crunch.R
-	C: "OP",70917264,74149579, "d|Y"
+	C: "OP",75983173,75442167, "d|Y"
 
 	;AnimCurve::Shark_Crunch.RZ, AnimCurveNode::Shark_Crunch.R
-	C: "OP",70124048,74149579, "d|Z"
-
-	;AnimCurveNode::Shark_Crunch.P, Model::body
-	C: "OP",72540635,73035845, "Lcl Translation"
-
-	;AnimCurveNode::Shark_Crunch.P, AnimLayer::Shark_Crunch
-	C: "OO",72540635,79765792
-
-	;AnimCurve::Shark_Crunch.PX, AnimCurveNode::Shark_Crunch.P
-	C: "OP",74453517,72540635, "d|X"
-
-	;AnimCurve::Shark_Crunch.PY, AnimCurveNode::Shark_Crunch.P
-	C: "OP",75597690,72540635, "d|Y"
-
-	;AnimCurve::Shark_Crunch.PZ, AnimCurveNode::Shark_Crunch.P
-	C: "OP",76512603,72540635, "d|Z"
+	C: "OP",76390928,75442167, "d|Z"
 
 	;AnimCurveNode::Shark_Crunch.R, Model::head
-	C: "OP",71636748,74521650, "Lcl Rotation"
+	C: "OP",78387647,74037946, "Lcl Rotation"
 
 	;AnimCurveNode::Shark_Crunch.R, AnimLayer::Shark_Crunch
-	C: "OO",71636748,79765792
+	C: "OO",78387647,71567356
 
 	;AnimCurve::Shark_Crunch.RX, AnimCurveNode::Shark_Crunch.R
-	C: "OP",74477350,71636748, "d|X"
+	C: "OP",78432151,78387647, "d|X"
 
 	;AnimCurve::Shark_Crunch.RY, AnimCurveNode::Shark_Crunch.R
-	C: "OP",70787289,71636748, "d|Y"
+	C: "OP",76994297,78387647, "d|Y"
 
 	;AnimCurve::Shark_Crunch.RZ, AnimCurveNode::Shark_Crunch.R
-	C: "OP",73458022,71636748, "d|Z"
+	C: "OP",79102834,78387647, "d|Z"
 
 	;AnimLayer::Shark_Blink, AnimStack::Shark_Blink
-	C: "OO",76828865,77716233
+	C: "OO",71471626,72779030
 
 	;AnimCurveNode::Shark_Blink.P, Model::eyelid_right
-	C: "OP",75167897,76762427, "Lcl Translation"
+	C: "OP",76254970,72172266, "Lcl Translation"
 
 	;AnimCurveNode::Shark_Blink.P, AnimLayer::Shark_Blink
-	C: "OO",75167897,76828865
+	C: "OO",76254970,71471626
 
 	;AnimCurve::Shark_Blink.PX, AnimCurveNode::Shark_Blink.P
-	C: "OP",70490675,75167897, "d|X"
+	C: "OP",76568508,76254970, "d|X"
 
 	;AnimCurve::Shark_Blink.PY, AnimCurveNode::Shark_Blink.P
-	C: "OP",79932738,75167897, "d|Y"
+	C: "OP",77991014,76254970, "d|Y"
 
 	;AnimCurve::Shark_Blink.PZ, AnimCurveNode::Shark_Blink.P
-	C: "OP",75548877,75167897, "d|Z"
+	C: "OP",73734567,76254970, "d|Z"
 
 	;AnimCurveNode::Shark_Blink.P, Model::eyelid_left
-	C: "OP",79502487,73615288, "Lcl Translation"
+	C: "OP",74395946,77608118, "Lcl Translation"
 
 	;AnimCurveNode::Shark_Blink.P, AnimLayer::Shark_Blink
-	C: "OO",79502487,76828865
+	C: "OO",74395946,71471626
 
 	;AnimCurve::Shark_Blink.PX, AnimCurveNode::Shark_Blink.P
-	C: "OP",77865721,79502487, "d|X"
+	C: "OP",79295042,74395946, "d|X"
 
 	;AnimCurve::Shark_Blink.PY, AnimCurveNode::Shark_Blink.P
-	C: "OP",78929663,79502487, "d|Y"
+	C: "OP",76566378,74395946, "d|Y"
 
 	;AnimCurve::Shark_Blink.PZ, AnimCurveNode::Shark_Blink.P
-	C: "OP",75970945,79502487, "d|Z"
+	C: "OP",74379436,74395946, "d|Z"
 
 	;AnimLayer::Shark_Hurt, AnimStack::Shark_Hurt
-	C: "OO",78990762,75522186
+	C: "OO",74789767,77121168
 
 	;AnimCurveNode::Shark_Hurt.R, Model::jaw
-	C: "OP",79533434,78891020, "Lcl Rotation"
+	C: "OP",72975134,71902170, "Lcl Rotation"
 
 	;AnimCurveNode::Shark_Hurt.R, AnimLayer::Shark_Hurt
-	C: "OO",79533434,78990762
+	C: "OO",72975134,74789767
 
 	;AnimCurve::Shark_Hurt.RX, AnimCurveNode::Shark_Hurt.R
-	C: "OP",73125741,79533434, "d|X"
+	C: "OP",76639657,72975134, "d|X"
 
 	;AnimCurve::Shark_Hurt.RY, AnimCurveNode::Shark_Hurt.R
-	C: "OP",78946430,79533434, "d|Y"
+	C: "OP",75898630,72975134, "d|Y"
 
 	;AnimCurve::Shark_Hurt.RZ, AnimCurveNode::Shark_Hurt.R
-	C: "OP",72264449,79533434, "d|Z"
+	C: "OP",70877620,72975134, "d|Z"
 
 	;AnimCurveNode::Shark_Hurt.R, Model::body
-	C: "OP",77052535,73035845, "Lcl Rotation"
+	C: "OP",79912941,76925155, "Lcl Rotation"
 
 	;AnimCurveNode::Shark_Hurt.R, AnimLayer::Shark_Hurt
-	C: "OO",77052535,78990762
+	C: "OO",79912941,74789767
 
 	;AnimCurve::Shark_Hurt.RX, AnimCurveNode::Shark_Hurt.R
-	C: "OP",70969892,77052535, "d|X"
+	C: "OP",79649494,79912941, "d|X"
 
 	;AnimCurve::Shark_Hurt.RY, AnimCurveNode::Shark_Hurt.R
-	C: "OP",72601883,77052535, "d|Y"
+	C: "OP",70545366,79912941, "d|Y"
 
 	;AnimCurve::Shark_Hurt.RZ, AnimCurveNode::Shark_Hurt.R
-	C: "OP",79522348,77052535, "d|Z"
+	C: "OP",74198141,79912941, "d|Z"
 
 	;AnimCurveNode::Shark_Hurt.R, Model::head
-	C: "OP",70583161,74521650, "Lcl Rotation"
+	C: "OP",79057802,74037946, "Lcl Rotation"
 
 	;AnimCurveNode::Shark_Hurt.R, AnimLayer::Shark_Hurt
-	C: "OO",70583161,78990762
+	C: "OO",79057802,74789767
 
 	;AnimCurve::Shark_Hurt.RX, AnimCurveNode::Shark_Hurt.R
-	C: "OP",71950361,70583161, "d|X"
+	C: "OP",77495275,79057802, "d|X"
 
 	;AnimCurve::Shark_Hurt.RY, AnimCurveNode::Shark_Hurt.R
-	C: "OP",75676069,70583161, "d|Y"
+	C: "OP",72596100,79057802, "d|Y"
 
 	;AnimCurve::Shark_Hurt.RZ, AnimCurveNode::Shark_Hurt.R
-	C: "OP",79317066,70583161, "d|Z"
+	C: "OP",76100033,79057802, "d|Z"
 }
 
 ; Takes section

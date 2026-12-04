@@ -1,4 +1,5 @@
 using AmplifyShaderEditor;
+using NoMoreFishAndChips.Audio;
 using NoMoreFishAndChips.Effects;
 using NoMoreFishAndChips.Environments;
 using NoMoreFishAndChips.Hitboxes;
@@ -103,6 +104,7 @@ namespace NoMoreFishAndChips.Entities
     public class SharkBiteState : SharkState
     {
         private HitboxManager _hitboxManager;
+        private AudioManager _audioManager;
 
         private SharkBiteSettings _settings;
 
@@ -117,6 +119,7 @@ namespace NoMoreFishAndChips.Entities
         public SharkBiteState(StateMachine<ESharkState> parent, Shark shark) : base(parent, shark)
         {
             _hitboxManager = GameManager.Instance.Get<HitboxManager>();
+            _audioManager = GameManager.Instance.Get<AudioManager>();
 
             _settings = _shark.DefinitionData.BiteSettings;
             
@@ -124,8 +127,10 @@ namespace NoMoreFishAndChips.Entities
             {
                 if (_shark.isOwner)
                 {
-                    Bite();
+                    Crunch();
                 }
+
+                _audioManager.PlaySound(SoundId.SharkCrunch, _shark.transform.position, 0f);
             }));
         }
 
@@ -235,7 +240,7 @@ namespace NoMoreFishAndChips.Entities
             }
         }
 
-        private void Bite()
+        private void Crunch()
         {
             GetHitboxTransform(out Vector3 position, out Quaternion rotation, out _);
 
