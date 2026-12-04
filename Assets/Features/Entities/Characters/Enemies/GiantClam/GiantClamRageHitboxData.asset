@@ -25,7 +25,7 @@ MonoBehaviour:
   _steps:
   - _shape: 0
     _offset: {x: 0, y: 0, z: 0}
-    _size: {x: 0.99, y: 0.99, z: 0.99}
+    _size: {x: 1, y: 1, z: 1}
     _radius: 0
     _startTime: 0
     _duration: 0.1

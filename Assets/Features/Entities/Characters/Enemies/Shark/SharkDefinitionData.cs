@@ -30,14 +30,20 @@ namespace NoMoreFishAndChips.Entities
     [Serializable]
     public class SharkBiteSettings
     {
-        [SerializeField] private float _range = 1.5f;
+        [SerializeField] private float _grace = 0.5f;
         [SerializeField] private float _pitch = -45f;
         [SerializeField] private float _rotateSpeed = 1f;
+        [SerializeField] private float _interval = 2.5f;
+        [SerializeField] private LayerMask _tileMask;
         [SerializeField] private HitboxData _hitboxData;
+        [SerializeField] private float _idleDuration = 0.5f;
 
-        public float Range => _range;
+        public float Grace => _grace;
         public float Pitch => _pitch;
         public float RotateSpeed => _rotateSpeed;
+        public float Interval => _interval;
+        public LayerMask TileMask => _tileMask;
         public HitboxData HitboxData => _hitboxData;
+        public float IdleDuration => _idleDuration;
     }
 }

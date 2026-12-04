@@ -1,4 +1,7 @@
+using AmplifyShaderEditor;
+using NoMoreFishAndChips.Effects;
 using NoMoreFishAndChips.Environments;
+using NoMoreFishAndChips.Hitboxes;
 using NoMoreFishAndChips.States;
 using ShinyOwl.Common;
 using ShinyOwl.Common.Framework;
@@ -97,12 +100,22 @@ namespace NoMoreFishAndChips.Entities
 
     public class SharkBiteState : SharkState
     {
+        private HitboxManager _hitboxManager;
+
         private SharkBiteSettings _settings;
 
-        private RaftTile _tile;
+        private NetMarkerHandle _netMarkerHandle;
+
+        private float _biteTimer;
+        private float _idleTimer;
+
+        private RaftTile _rotateTile;
+        private Collider[] _biteTileOverlapsNonAlloc = new Collider[4];
 
         public SharkBiteState(StateMachine<ESharkState> parent, Shark shark) : base(parent, shark)
         {
+            _hitboxManager = GameManager.Instance.Get<HitboxManager>();
+
             _settings = _shark.DefinitionData.BiteSettings;
         }
 
@@ -110,7 +123,8 @@ namespace NoMoreFishAndChips.Entities
         {
             base.Enter();
 
-            _context.Raft.Queries.TryGetClosestTile(_shark.transform.position, out _tile);
+            _biteTimer = 0f;
+            _idleTimer = 0f;
 
             _shark.EntityModel.Animator.SetBool(Shark.IsBitingBoolName, true);
         }
@@ -119,18 +133,97 @@ namespace NoMoreFishAndChips.Entities
         {
             base.Tick();
 
-            if (_tile != null && Vector3.Distance(_shark.transform.position, _tile.transform.position) <= _settings.Range)
-            {
-                Vector3 direction = (_tile.transform.position - _shark.transform.position);
-                direction = Utils.Math.GetCardinalDirection(direction);
-                Vector3 axis = Vector3.Cross(direction, Vector3.up);
-                direction = Quaternion.AngleAxis(_settings.Pitch, axis) * direction;
+            _idleTimer -= Time.deltaTime;
+            _idleTimer = Mathf.Max(_idleTimer, 0f);
 
-                _shark.CharacterPhysicsLogic.Rotate(direction, _settings.RotateSpeed);
+            if (_idleTimer > 0f)
+            {
+                return;
+            }
+
+            if (_stateTimer > _settings.Grace && !CanBite())
+            {
+                _parentStateMachine.ChangeState(ESharkState.Approach);
+                return;
+            }
+
+            RotateTick();
+            BiteTick();
+        }
+
+        private void GetHitboxTransform(out Vector3 position, out Quaternion rotation, out Vector3 scale)
+        {
+            Vector3 direction = _shark.transform.forward;
+            direction.y = 0f;
+            direction.Normalize();
+
+            position = _shark.transform.position + direction * 0.5f;
+            rotation = Quaternion.LookRotation(direction, Vector3.up);
+            scale = new Vector3(0.5f, 1f, 0.5f);
+        }
+
+        private bool CanBite()
+        {
+            GetHitboxTransform(out Vector3 position, out Quaternion rotation, out Vector3 scale);
+
+            int overlaps = Physics.OverlapBoxNonAlloc(position, scale * 0.5f, _biteTileOverlapsNonAlloc, Quaternion.identity, _settings.TileMask);
+
+            for (int i = 0; i < overlaps; i++)
+            {
+                if (!Utils.Physics.ColliderTryGetComponent(_biteTileOverlapsNonAlloc[i], out RaftTile tile))
+                {
+                    continue;
+                }
+
+                if (!tile.EntityDefeatLogic.IsDefeated)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private void RotateTick()
+        {
+            if (_rotateTile == null)
+            {
+                _context.Raft.Queries.TryGetClosestTile(_shark.transform.position, out _rotateTile);
+            }
+
+            Vector3 direction = (_rotateTile.transform.position - _shark.transform.position);
+            direction = Utils.Math.GetCardinalDirection(direction);
+            Vector3 axis = Vector3.Cross(direction, Vector3.up);
+            direction = Quaternion.AngleAxis(_settings.Pitch, axis) * direction;
+
+            _shark.CharacterPhysicsLogic.Rotate(direction, _settings.RotateSpeed);
+        }
+
+        private void BiteTick()
+        {
+            GetHitboxTransform(out Vector3 position, out Quaternion rotation, out Vector3 scale);
+
+            if (_netMarkerHandle == null)
+            {
+                _netMarkerHandle = _context.EnvironmentMarker.CreateNetMarker(position, rotation, scale, 0f);
+                _biteTimer = 0f;
             }
             else
             {
-                _parentStateMachine.ChangeState(ESharkState.Approach);
+                _biteTimer += Time.deltaTime;
+
+                _netMarkerHandle.SetPosition(position);
+                _netMarkerHandle.SetRotation(rotation);
+                _netMarkerHandle.SetBlend(_biteTimer / _settings.Interval);
+            }
+
+            if (_biteTimer >= _settings.Interval)
+            {
+                _hitboxManager.SpawnHitbox(_settings.HitboxData, _shark, new SpawnParams() { Position = position, Rotation = rotation });
+
+                RemoveMarker();
+
+                _idleTimer = _settings.IdleDuration;
             }
         }
 
@@ -138,7 +231,15 @@ namespace NoMoreFishAndChips.Entities
         {
             base.Exit();
 
+            RemoveMarker();
+
             _shark.EntityModel.Animator.SetBool(Shark.IsBitingBoolName, false);
+        }
+
+        private void RemoveMarker()
+        {
+            _netMarkerHandle?.Remove();
+            _netMarkerHandle = null;
         }
     }
 }
