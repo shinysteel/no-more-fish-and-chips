@@ -52,7 +52,7 @@ namespace NoMoreFishAndChips.UI
 
         private void TimerUpdate()
         {
-            _timerFillImage.fillAmount = 1f - _clam.EntityLifecycleLogic.TimeAlive / _clam.DefinitionData.AwaitItemsSettings.Duration;
+            _timerFillImage.fillAmount = 1f - _clam.EntityLifecycleLogic.TimeAlive / _clam.DefinitionData.AwaitSettings.Duration;
         }
     }
 }

@@ -266,9 +266,9 @@ namespace NoMoreFishAndChips.States
                 {
                     await ((ISaveable)_networkManager.LocalPurrnetPlayer).LoadAsync();
                 }
-                
+
                 // Before switching the camera, we need to wait a physics step for the player to be positioned correctly
-                await Utils.Tasks.WaitForFixedUpdateAsync();
+                await Awaitable.FixedUpdateAsync();
 
                 _followCameraMode = new FollowCameraMode(_cameraManager.Config.RaftPlayerFollowCameraModeSettings, _context.LocalPlayer.transform);
                 _cameraManager.AddMode(_followCameraMode);

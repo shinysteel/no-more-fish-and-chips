@@ -33,14 +33,12 @@ namespace NoMoreFishAndChips.Entities
         [SerializeField] private Inventory _inventory;
         public Inventory Inventory => _inventory;
 
-        private EntityManager _entityManager;
-        private HitboxManager _hitboxManager;
         private AudioManager _audioManager;
         private NetworkManager _networkManager;
         private UIManager _uiManager;
         private ItemManager _itemManager;
 
-        private StateMachine<EState> _stateMachine;
+        private StateMachine<EGiantClamState> _stateMachine;
 
         private ItemModel _pearlItemModel;
 
@@ -73,162 +71,10 @@ namespace NoMoreFishAndChips.Entities
 
         private const string IsOpenBoolName = "IsOpen";
 
-        private enum EState
-        {
-            None,
-            SpawnLaunch,
-            AwaitItems,
-            EmptyRage
-        }
-
-        private abstract class State : State<EState, ENone>
-        {
-            protected GiantClam _clam;
-
-            public State(StateMachine<EState> parent) : base(parent)
-            { }
-
-            public void Initialise(GiantClam clam)
-            {
-                _clam = clam;
-            }
-        }
-
-        // Choose a perimeter tile to target, and spawn in the water next to it. Then, launch out of the water onto it
-        private class SpawnLaunchState : State
-        {
-            public SpawnLaunchState(StateMachine<EState> parent) : base(parent)
-            { }
-
-            public override void Enter()
-            {
-                base.Enter();
-
-                if (!_clam._context.Raft.Queries.TryGetRandomLine(out RaftLine line))
-                {
-                    _clam.OnDespawned();
-                    _clam._entityManager.Despawn(_clam);
-                    return;
-                }
-
-                RaftEdge edge = Random.value <= 0.5f ? line.MinEdge : line.MaxEdge;
-
-                // _clam.transform.rotation = Quaternion.LookRotation(Utils.Math.DirectionToVector3(Utils.Math.FlipDirection(edge.Direction)), Vector3.up);
-
-                Vector2Int edgeDirection = Vector2Int.zero; // Utils.Math.DirectionToVector2Int(edge.Direction);
-                Vector3 startPosition = _clam._context.Raft.Queries.TileCellToWorldPosition(edge.Node.Tile.Cell + edgeDirection);
-                Vector3 endPosition = _clam._context.Raft.Queries.TileCellToWorldPosition(edge.Node.Tile.Cell);
-
-                Sequence.Create()
-                    .Chain(Tween.PositionY(_clam.transform, startValue: -1f, endValue: 1f, duration: 0.5f))
-                    .Group(Tween.Custom(startValue: 0f, endValue: 1f, duration: 0.5f, ease: Ease.OutSine, onValueChange: (float value) =>
-                    {
-                        Vector3 position = Vector3.Lerp(startPosition, endPosition, value);
-                        position.y = _clam.transform.position.y;
-                        _clam.transform.position = position;
-                    }))
-                    .ChainCallback(() => _clam._rigidbody.isKinematic = false);
-            }
-
-            public override void Tick()
-            {
-                base.Tick();
-
-                if (_clam._rigidbody.isKinematic)
-                {
-                    return;
-                }
-
-                if (_clam.CharacterPhysicsLogic.IsGrounded)
-                {
-                    _parentStateMachine.ChangeState(EState.AwaitItems);
-                }
-            }
-        }
-        
-        // Await items to be filled into the clam's inventory. Eventually respond depending on whether this was done or not
-        private class AwaitItemsState : State
-        {
-            public AwaitItemsState(StateMachine<EState> parent) : base(parent)
-            { }
-            
-            public override void Enter()
-            {
-                base.Enter();
-
-                _clam._inventory.OnInventorySlotChanged += HandleInventorySlotChanged;
-
-                _clam._netCanOpenInventory.value = true;
-            }
-
-            public override void Exit()
-            {
-                base.Exit();
-
-                _clam._inventory.OnInventorySlotChanged -= HandleInventorySlotChanged;
-
-                _clam._netCanOpenInventory.value = false;
-            }
-
-            private void HandleInventorySlotChanged(Vector2Int cell, InventorySlot previous, InventorySlot current)
-            {
-                CheckIfFull();
-            }
-
-            private void CheckIfFull()
-            {
-                bool full = !_clam._inventory.InventorySlots.Any(slot => slot.Value.InventoryItem == null);
-
-                if (full)
-                {
-                    // From becoming full of items, explode. This both returns the items and defeats the enemy
-                    _clam.EntityDefeatLogic.SetIsDefeated(true);
-                }
-            }
-
-            public override void Tick()
-            {
-                base.Tick();
-
-                if (_stateTimer < _clam.DefinitionData.AwaitItemsSettings.Duration)
-                {
-                    return;
-                }
-
-                _parentStateMachine.ChangeState(EState.EmptyRage);
-            }
-        }
-
-        // From not receiving enough items in time, briefly go into a rage state before slamming down
-        private class EmptyRageState : State
-        {
-            public EmptyRageState(StateMachine<EState> parent) : base(parent)
-            { }
-
-            public override void Enter()
-            {
-                Quaternion rotation = _clam.transform.rotation;
-
-                Sequence.Create()
-                    .Chain(Tween.Custom(startValue: 0f, endValue: 1f, duration: 0.5f, (float value) =>
-                    {
-                        _clam.SetNetRageBlend(value);
-                        _clam.transform.rotation = rotation * Quaternion.AngleAxis(25f * Mathf.Sin(2f * Mathf.PI * value), Vector3.up);
-                    }))
-                    .Chain(Tween.PositionY(_clam.transform, endValue: _clam.transform.position.y + 1f, duration: 0.5f))
-                    .Group(PrimeTweenFix.Rotation(_clam.transform, endValue: _clam.transform.rotation * Quaternion.AngleAxis(-180f, Vector3.right), duration: 0.5f, ease: PrimeTweenConfig.defaultEase))
-                    .Chain(Tween.PositionY(_clam.transform, endValue: 0.125f, duration: 0.25f))
-                    .ChainCallback(() => _clam._hitboxManager.SpawnHitbox(_clam.DefinitionData.EmptyRageSettings.HitboxData, _clam, new SpawnParams() { Position = _clam.transform.position }))
-                    .ChainCallback(() => _clam._entityManager.Despawn(_clam));
-            }
-        }
-
         protected override void Awake()
         {
             base.Awake();
 
-            _entityManager = GameManager.Instance.Get<EntityManager>();
-            _hitboxManager = GameManager.Instance.Get<HitboxManager>();
             _audioManager = GameManager.Instance.Get<AudioManager>();
             _networkManager = GameManager.Instance.Get<NetworkManager>();
             _uiManager = GameManager.Instance.Get<UIManager>();
@@ -246,17 +92,10 @@ namespace NoMoreFishAndChips.Entities
 
             _stateMachine = new();
 
-            SpawnLaunchState launchState = new SpawnLaunchState(_stateMachine);
-            AwaitItemsState itemsState = new AwaitItemsState(_stateMachine);
-            EmptyRageState rageState = new EmptyRageState(_stateMachine);
-
-            launchState.Initialise(this);
-            itemsState.Initialise(this);
-            rageState.Initialise(this);
-
-            _stateMachine.AddState(EState.SpawnLaunch, launchState);
-            _stateMachine.AddState(EState.AwaitItems, itemsState);
-            _stateMachine.AddState(EState.EmptyRage, rageState);
+            _stateMachine.AddState(EGiantClamState.Arrive, new GiantClamArriveState(_stateMachine, this));
+            _stateMachine.AddState(EGiantClamState.Water, new GiantClamWaterState(_stateMachine, this));
+            _stateMachine.AddState(EGiantClamState.Await, new GiantClamAwaitState(_stateMachine, this));
+            _stateMachine.AddState(EGiantClamState.Rage, new GiantClamRageState(_stateMachine, this));
         }
 
         protected override void OnDestroy()
@@ -293,7 +132,7 @@ namespace NoMoreFishAndChips.Entities
                     _ = AddPearlAsync();
                 }
                 
-                _stateMachine.ChangeState(EState.SpawnLaunch);
+                _stateMachine.ChangeState(EGiantClamState.Arrive);
             }
 
             EntityDefeatLogic.OnIsDefeatedChanged += HandleIsDefeatedChanged;
@@ -310,6 +149,11 @@ namespace NoMoreFishAndChips.Entities
         public override void InitialiseContext(GameplayContext context)
         {
             base.InitialiseContext(context);
+
+            foreach (GiantClamState state in _stateMachine)
+            {
+                state.InitialiseContext(_context);
+            }
 
             _interactions.Add(new FeedGiantClamInteraction(this, _context));
 
@@ -423,14 +267,12 @@ namespace NoMoreFishAndChips.Entities
 
         private void HandleIsDefeatedChanged(bool defeated)
         {
-            if (!isOwner)
+            if (isOwner && defeated)
             {
-                return;
-            }
-            
-            if (_stateMachine.CurrentStateEnum != EState.None)
-            {
-                _stateMachine.ChangeState(EState.None);
+                if (_stateMachine.CurrentStateEnum != EGiantClamState.None)
+                {
+                    _stateMachine.ChangeState(EGiantClamState.None);
+                }
             }
         }
 

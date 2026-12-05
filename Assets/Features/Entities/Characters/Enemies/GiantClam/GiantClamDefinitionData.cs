@@ -10,17 +10,38 @@ namespace NoMoreFishAndChips.Entities
     {
         [SerializeField] private IInteractableSettings _iInteractableSettings;
         [SerializeField] private BoolGrid _inventoryLayout;
-        [SerializeField] private GiantClamAwaitItemsSettings _awaitItemsSettings;
-        [SerializeField] private GiantClamEmptyRageSettings _emptyRageSettings;
+        [SerializeField] private GiantClamArriveSettings _arriveSettings;
+        [SerializeField] private GiantClamWaterSettings _waterSettings;
+        [SerializeField] private GiantClamAwaitSettings _awaitSettings;
+        [SerializeField] private GiantClamRageSettings _rageSettings;
 
         public IInteractableSettings IInteractableSettings => _iInteractableSettings;
         public BoolGrid InventoryLayout => _inventoryLayout;
-        public GiantClamAwaitItemsSettings AwaitItemsSettings => _awaitItemsSettings;
-        public GiantClamEmptyRageSettings EmptyRageSettings => _emptyRageSettings;
+        public GiantClamArriveSettings ArriveSettings => _arriveSettings;
+        public GiantClamWaterSettings WaterSettings => _waterSettings;
+        public GiantClamAwaitSettings AwaitSettings => _awaitSettings;
+        public GiantClamRageSettings RageSettings => _rageSettings;
     }
 
     [Serializable]
-    public class GiantClamAwaitItemsSettings
+    public class GiantClamArriveSettings
+    {
+        [SerializeField] private int _distance = 2;
+        [SerializeField] private float _depth = 1f;
+        [SerializeField] private float _duration = 1f;
+
+        public int Distance => _distance;
+        public float Depth => _depth;
+        public float Duration => _duration;
+    }
+
+    [Serializable]
+    public class GiantClamWaterSettings
+    {
+    }
+
+    [Serializable]
+    public class GiantClamAwaitSettings
     {
         [SerializeField] private float _duration = 20f;
 
@@ -28,7 +49,7 @@ namespace NoMoreFishAndChips.Entities
     }
 
     [Serializable]
-    public class GiantClamEmptyRageSettings
+    public class GiantClamRageSettings
     {
         [SerializeField] private HitboxData _hitboxData;
 

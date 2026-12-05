@@ -96,7 +96,7 @@ namespace NoMoreFishAndChips.UI
 
         private async Task RebuildAsync()
         {
-            await Utils.Tasks.WaitForEndOfFrameAsync();           
+            await Awaitable.FixedUpdateAsync();
 
             LayoutRebuilder.ForceRebuildLayoutImmediate(_rectTransform);
 

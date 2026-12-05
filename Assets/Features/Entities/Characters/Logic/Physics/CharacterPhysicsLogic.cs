@@ -59,6 +59,28 @@ namespace NoMoreFishAndChips.Entities
             Quaternion targetRotation = Quaternion.LookRotation(direction, Vector3.up);
 
             _rigidbody.MoveRotation(Quaternion.Slerp(_rigidbody.rotation, targetRotation, speed * Time.fixedDeltaTime));
+
+            //Quaternion targetRotation = Quaternion.LookRotation(direction, Vector3.up);
+            //Quaternion deltaRotation = targetRotation * Quaternion.Inverse(_rigidbody.rotation);
+            //deltaRotation.ToAngleAxis(out float angle, out Vector3 axis);
+            //if (angle > 180f)
+            //    angle -= 360f;
+            //Vector3 targetAngularVelocity = axis * Mathf.Sign(angle) * Mathf.Min(
+            //    Mathf.Abs(angle) / Time.fixedDeltaTime,
+            //    speed
+            //) * Mathf.Deg2Rad;
+            //Vector3 currentAngularVelocity = _rigidbody.angularVelocity;
+            //Vector3 angularVelocity = Vector3.MoveTowards(
+            //    currentAngularVelocity,
+            //    targetAngularVelocity,
+            //    acceleration * Mathf.Deg2Rad * Time.fixedDeltaTime
+            //);
+            //Vector3 rotationStep = angularVelocity * Time.fixedDeltaTime;
+            //Quaternion rotationDelta = Quaternion.AngleAxis(
+            //    rotationStep.magnitude * Mathf.Rad2Deg,
+            //    rotationStep.normalized
+            //);
+            //_rigidbody.MoveRotation(rotationDelta * _rigidbody.rotation);
         }
 
         public override void FixedTick()

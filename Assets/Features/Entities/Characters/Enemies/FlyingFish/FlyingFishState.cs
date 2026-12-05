@@ -190,7 +190,7 @@ namespace NoMoreFishAndChips.Entities
                 await Task.Yield();
             }
 
-            await Utils.Tasks.WaitForFixedUpdateAsync();
+            await Awaitable.FixedUpdateAsync();
 
             _netMarkerHandle = _context.EnvironmentMarker.CreateNetMarker(CalculateMarkerPosition(), Quaternion.identity, _settings.MarkerScale, 0f);
         }

@@ -28,14 +28,6 @@ PrefabInstance:
       propertyPath: m_Mass
       value: 20
       objectReference: {fileID: 0}
-    - target: {fileID: 9147761710190489017, guid: badd43a18d5ac3c4c9eea3b471409447, type: 3}
-      propertyPath: m_Constraints
-      value: 122
-      objectReference: {fileID: 0}
-    - target: {fileID: 9147761710190489017, guid: badd43a18d5ac3c4c9eea3b471409447, type: 3}
-      propertyPath: m_IsKinematic
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -48,22 +40,11 @@ PrefabInstance:
       addedObject: {fileID: 7828780398375961313}
     - targetCorrespondingSourceObject: {fileID: 4308314301107375625, guid: badd43a18d5ac3c4c9eea3b471409447, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 982700495022148045}
+      addedObject: {fileID: 6151534293812518622}
     - targetCorrespondingSourceObject: {fileID: 4308314301107375625, guid: badd43a18d5ac3c4c9eea3b471409447, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5377937332333098744}
   m_SourcePrefab: {fileID: 100100000, guid: badd43a18d5ac3c4c9eea3b471409447, type: 3}
---- !u!114 &2670865553266903268 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3570045664057593971, guid: badd43a18d5ac3c4c9eea3b471409447, type: 3}
-  m_PrefabInstance: {fileID: 1484933936489339031}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3409715901357037214}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d497b70c6fb6adc46b663609bee66dfd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PurrNet.Runtime::PurrNet.NetworkRigidbody
 --- !u!1 &3409715901357037214 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4308314301107375625, guid: badd43a18d5ac3c4c9eea3b471409447, type: 3}
@@ -93,11 +74,10 @@ MonoBehaviour:
   _entityDefinitionData: {fileID: 11400000, guid: 68057e539ec5dc94f90c7b5466ed3d61, type: 2}
   _entityModel: {fileID: 2947986952717055078}
   _rigidbody: {fileID: 7667637037763949870}
-  _networkRigidbody: {fileID: 2670865553266903268}
-  _collider: {fileID: 982700495022148045}
+  _collider: {fileID: 6151534293812518622}
   _inventory: {fileID: 5377937332333098744}
---- !u!65 &982700495022148045
-BoxCollider:
+--- !u!136 &6151534293812518622
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -114,8 +94,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.5, y: 0.3, z: 0.5}
+  serializedVersion: 2
+  m_Radius: 0.25
+  m_Height: 0.5
+  m_Direction: 1
   m_Center: {x: 0, y: 0.125, z: 0}
 --- !u!114 &5377937332333098744
 MonoBehaviour:
