@@ -47,6 +47,8 @@ namespace NoMoreFishAndChips.Audio
         SharkHit,
         TentacleHit,
         SeagullHit,
-        FlyingFishHit
+        FlyingFishHit,
+        HumanHit,
+        RaftTileHit
     }
 }

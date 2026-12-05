@@ -99,6 +99,13 @@ namespace NoMoreFishAndChips.Entities
                 onPathStale: () => _shark.CharacterNavigateLogic.SetTargetPosition(_shark.DetermineTargetPosition()),
                 onDestinationReached: () => _parentStateMachine.ChangeState(ESharkState.Bite));
         }
+
+        public override void Exit()
+        {
+            base.Exit();
+
+            _shark.CharacterNavigateLogic.StopNavigation();
+        }
     }
 
     public class SharkBiteState : SharkState

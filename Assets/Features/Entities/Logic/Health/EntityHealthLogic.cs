@@ -51,6 +51,14 @@ namespace NoMoreFishAndChips.Entities
             _netHealth.onChangedWithOld -= HandleNetHealthChanged;
         }
 
+        public void PlayHitSound()
+        {
+            if (_settings.HitSoundId != SoundId.None)
+            {
+                _audioManager.PlaySound(_settings.HitSoundId, _entity.transform.position, 0f);
+            }
+        }
+
         protected virtual void HandleNetHealthChanged(int previous, int current)
         {
             if (current < previous)
@@ -59,15 +67,12 @@ namespace NoMoreFishAndChips.Entities
                 int difference = Mathf.Abs(current - previous);
                 ui.Setup(difference.ToString());
 
-                if (_settings.HitSoundId != SoundId.None)
-                {
-                    _audioManager.PlaySound(_settings.HitSoundId, _entity.transform.position, 0f);
-                }
+                PlayHitSound();
             }
 
             OnChanged?.Invoke(previous, current);
         }
-
+        
         public void SetHealth(int health)
         {
             if (!_settings.IsDamageable)

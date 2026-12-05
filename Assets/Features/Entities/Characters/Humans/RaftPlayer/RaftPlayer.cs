@@ -148,17 +148,19 @@ namespace NoMoreFishAndChips.Entities
         }
 
         [ObserversRpc]
-        private void AnimateHurtRpc()
+        private void AnimateHitRpc()
         {
             EntityEffectsLogic.AnimateHurt();
+
+            EntityHealthLogic.PlayHitSound();
         }
 
         protected override void HitLocal(Hit hit, Vector3 direction)
         {
             base.HitLocal(hit, direction);
 
-            // Manual AnimateHurt, since RaftPlayers aren't damageable but we still want to show it
-            AnimateHurtRpc();
+            // Play effects manually, since RaftPlayers aren't damageable but we still want to show them
+            AnimateHitRpc();
         }
 
         public void SetPosition(Vector3 position)
