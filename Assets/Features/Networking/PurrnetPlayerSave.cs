@@ -27,7 +27,7 @@ namespace NoMoreFishAndChips.Networking
             // The raft player may not be created yet
             while (purrnetPlayer.RaftPlayer == null)
             {
-                await Task.Yield();
+                await Awaitable.NextFrameAsync();
             }
 
             purrnetPlayer.SetNetSaveId(SaveId);

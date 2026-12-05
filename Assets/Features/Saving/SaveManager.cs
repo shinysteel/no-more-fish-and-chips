@@ -266,7 +266,7 @@ namespace NoMoreFishAndChips.Saving
             ScreenCapture.CaptureScreenshot(_selectedSaveFile.ThumbnailPath);
 
             // Screenshots are queued to happen at the end of the frame
-            await Task.Yield();
+            await Awaitable.NextFrameAsync();
         }
 
         void IInstantiateManagerListener.OnComponentInstantiated(Component component)

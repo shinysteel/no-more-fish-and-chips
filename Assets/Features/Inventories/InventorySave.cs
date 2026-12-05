@@ -24,7 +24,7 @@ namespace NoMoreFishAndChips.Inventories
         {
             while (!inventory.IsReady)
             {
-                await Task.Yield();
+                await Awaitable.NextFrameAsync();
             }
 
             inventory.ClearNetInventoryItems();

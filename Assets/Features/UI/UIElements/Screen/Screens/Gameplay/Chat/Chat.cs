@@ -68,7 +68,7 @@ namespace NoMoreFishAndChips.UI
             async Task handleAsync()
             {
                 // We need to wait one frame, since Unity reselects the input field in this frame for some reason
-                await Task.Yield();
+                await Awaitable.NextFrameAsync();
 
                 EventSystem.current.SetSelectedGameObject(null);
 
@@ -176,8 +176,8 @@ namespace NoMoreFishAndChips.UI
 
                 async Task scrollAsync()
                 {
-                    await Task.Yield();
-                    await Task.Yield();
+                    await Awaitable.NextFrameAsync();
+                    await Awaitable.NextFrameAsync();
 
                     _messagesScrollRect.verticalNormalizedPosition = 0f;
                 }

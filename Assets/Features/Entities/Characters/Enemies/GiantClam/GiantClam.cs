@@ -188,7 +188,7 @@ namespace NoMoreFishAndChips.Entities
         {
             while (!_inventory.IsReady)
             {
-                await Task.Yield();
+                await Awaitable.NextFrameAsync();
             }
 
             _inventory.TryAddItem(new InventoryChangeParams() { ItemId = ItemId.Pearl, Count = 1 }, false, out _, out _, out _);

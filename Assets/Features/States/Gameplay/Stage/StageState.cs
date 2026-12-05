@@ -13,6 +13,7 @@ using NoMoreFishAndChips.Voyages;
 
 using NetworkManager = NoMoreFishAndChips.Networking.NetworkManager;
 using System;
+using UnityEngine;
 
 namespace NoMoreFishAndChips.States
 {
@@ -103,7 +104,7 @@ namespace NoMoreFishAndChips.States
                 // For services like Steam, changing a lobby property is async
                 while (_lobbyManager.CurrentLobby.GetBool(Lobby.StartedKey))
                 {
-                    await Task.Yield();
+                    await Awaitable.NextFrameAsync();
                 }
 
                 foreach (Entity entity in _entityManager.Entities.Where(entity => entity is not RaftPlayer).ToArray())

@@ -293,7 +293,7 @@ namespace NoMoreFishAndChips.Networking
             // Cleanup after a frame to retain the collection during shutdown
             async Task cleanup()
             {
-                await Task.Yield();
+                await Awaitable.NextFrameAsync();
                 _playerIdPurrnetPlayerMap.Clear();
             }
 

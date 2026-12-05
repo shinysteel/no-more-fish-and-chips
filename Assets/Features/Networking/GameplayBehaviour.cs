@@ -28,7 +28,7 @@ namespace NoMoreFishAndChips.Networking
         {
             while (!_context.Raft.IsContextInitialised)
             {
-                await Task.Yield();
+                await Awaitable.NextFrameAsync();
             }
 
             RequestForceSyncRpc();
@@ -50,7 +50,7 @@ namespace NoMoreFishAndChips.Networking
             int frames = 10;
             for (int i = 0; i < frames; i++)
             {
-                await Task.Yield();
+                await Awaitable.NextFrameAsync();
             }
 
             transform.SetParent(parent);

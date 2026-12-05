@@ -80,7 +80,7 @@ namespace NoMoreFishAndChips.Environments
             {
                 set(timer / duration);
                 timer += Time.deltaTime;
-                await Task.Yield();
+                await Awaitable.NextFrameAsync();
             }
 
             set(1f);

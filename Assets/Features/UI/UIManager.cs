@@ -216,7 +216,7 @@ namespace NoMoreFishAndChips.UI
             async Task notifyAsync()
             {
                 // Destroy is deffered to end of frame
-                await Task.Yield();
+                await Awaitable.NextFrameAsync();
 
                 NotifyLayerChanged(uiLayer);
             }

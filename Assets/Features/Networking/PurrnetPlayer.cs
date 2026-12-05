@@ -122,7 +122,7 @@ namespace NoMoreFishAndChips.Networking
             // Syncvars won't be ready if this is requested as the host is initialising
             while (!isSpawned)
             {
-                await Task.Yield();
+                await Awaitable.NextFrameAsync();
             }
 
             if (!_saveManager.GameSave.Players.ContainsKey(_netGuid))

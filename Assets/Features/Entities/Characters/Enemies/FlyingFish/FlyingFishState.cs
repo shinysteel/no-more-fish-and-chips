@@ -187,7 +187,7 @@ namespace NoMoreFishAndChips.Entities
         {
             while (_fish.CharacterPhysicsLogic.InWater)
             {
-                await Task.Yield();
+                await Awaitable.NextFrameAsync();
             }
 
             await Awaitable.FixedUpdateAsync();

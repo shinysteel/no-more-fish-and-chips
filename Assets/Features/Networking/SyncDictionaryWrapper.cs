@@ -4,6 +4,7 @@ using ShinyOwl.Common;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using UnityEngine;
 
 namespace NoMoreFishAndChips.Networking
 {
@@ -77,7 +78,7 @@ namespace NoMoreFishAndChips.Networking
         private async Task ReadyAsync()
         {
             // Wait one frame for the SyncDictionary to do an internal sync
-            await Task.Yield();
+            await Awaitable.NextFrameAsync();
 
             _isReady = true;
 

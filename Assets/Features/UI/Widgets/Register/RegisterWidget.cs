@@ -38,7 +38,7 @@ namespace NoMoreFishAndChips.UI
             // It takes one frame for pooled objects to enable when retrieved. Without this delay, slots will have invalid sizeDelta during OnRectTransformDimensionsChange
             while (_slotsRectTransform.rect.size == Vector2.zero)
             {
-                await Task.Yield();
+                await Awaitable.NextFrameAsync();
             }
         }
 

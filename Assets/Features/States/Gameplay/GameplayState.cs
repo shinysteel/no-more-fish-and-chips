@@ -173,7 +173,7 @@ namespace NoMoreFishAndChips.States
                     // Scenes are structs, so we need to keep requesting while awaiting
                     while (!_sceneManager.IsSceneActive(EScene.Game))
                     {
-                        await Task.Yield();
+                        await Awaitable.NextFrameAsync();
                     }
                 }
 
@@ -215,7 +215,7 @@ namespace NoMoreFishAndChips.States
                         environmentMarker ??= Object.FindFirstObjectByType<EnvironmentMarker>();
                         environmentTime ??= Object.FindFirstObjectByType<EnvironmentTime>();
 
-                        await Task.Yield();
+                        await Awaitable.NextFrameAsync();
                     }
                 }
 
@@ -364,7 +364,7 @@ namespace NoMoreFishAndChips.States
             {
                 while (!_isContextReady)
                 {
-                    await Task.Yield();
+                    await Awaitable.NextFrameAsync();
                 }
 
                 InitialiseComponent(component);
