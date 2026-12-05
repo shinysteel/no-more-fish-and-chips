@@ -45,7 +45,7 @@ namespace NoMoreFishAndChips.Entities
         private int _openCount;
 
         private PanelInstance<GiantClamsMouthPanel> _giantClamsMouthPanelInstance;
-        public PanelInstance<GiantClamsMouthPanel> GiantClamsMouthPanelInstance;
+        public PanelInstance<GiantClamsMouthPanel> GiantClamsMouthPanelInstance => _giantClamsMouthPanelInstance;
 
         private SyncVar<bool> _netCanOpenInventory = new SyncVar<bool>(ownerAuth: true);
         private SyncVar<float> _netRageBlend = new SyncVar<float>(ownerAuth: true);
@@ -223,9 +223,14 @@ namespace NoMoreFishAndChips.Entities
             }
         }
 
-        private void HandleNetCanOpenInventoryChanged(bool canOpenInventory)
+        public void SetNetCanOpenInventory(bool open)
         {
-            if (!canOpenInventory)
+            _netCanOpenInventory.value = open;
+        }
+
+        private void HandleNetCanOpenInventoryChanged(bool open)
+        {
+            if (!open)
             {
                 _giantClamsMouthPanelInstance.Hide();
             }

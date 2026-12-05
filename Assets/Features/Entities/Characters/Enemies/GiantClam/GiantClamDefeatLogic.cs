@@ -35,21 +35,23 @@ namespace NoMoreFishAndChips.Entities
 
         private void AnimateAsync()
         {
-            _clam.EntityPhysicsLogic.Rigidbody.isKinematic = true;
+            Despawn();
 
-            Vector3 startPosition = _clam.transform.position;
-            Vector3 endPosition = startPosition + Vector3.up * 0.25f;
-            Quaternion startRotation = _clam.transform.rotation;
+            //_clam.EntityPhysicsLogic.Rigidbody.isKinematic = true;
 
-            Sequence.Create()
-                .Chain(Tween.Custom(startValue: 0f, endValue: 1f, duration: 0.75f, onValueChange: (float value) =>
-                {
-                    _clam.SetNetExplodeBlend(value);
-                    _clam.transform.position = Vector3.Lerp(startPosition, endPosition, value);
-                    _clam.transform.rotation = startRotation * Quaternion.AngleAxis(value * 360f, Vector3.up);
-                })
-                .Chain(Tween.Scale(_clam.transform, startValue: _clam.transform.localScale, endValue: Vector3.zero, duration: 0.1f, ease: Ease.InQuad)))
-                .ChainCallback(Despawn);
+            //Vector3 startPosition = _clam.transform.position;
+            //Vector3 endPosition = startPosition + Vector3.up * 0.25f;
+            //Quaternion startRotation = _clam.transform.rotation;
+
+            //Sequence.Create()
+            //    .Chain(Tween.Custom(startValue: 0f, endValue: 1f, duration: 0.75f, onValueChange: (float value) =>
+            //    {
+            //        _clam.SetNetExplodeBlend(value);
+            //        _clam.transform.position = Vector3.Lerp(startPosition, endPosition, value);
+            //        _clam.transform.rotation = startRotation * Quaternion.AngleAxis(value * 360f, Vector3.up);
+            //    })
+            //    .Chain(Tween.Scale(_clam.transform, startValue: _clam.transform.localScale, endValue: Vector3.zero, duration: 0.1f, ease: Ease.InQuad)))
+            //    .ChainCallback(Despawn);
         }
 
         public override void Despawn()

@@ -2,6 +2,7 @@ using NoMoreFishAndChips.Entities;
 using NoMoreFishAndChips.Localisation;
 using NoMoreFishAndChips.States;
 using NoMoreFishAndChips.UI;
+using ShinyOwl.Common;
 using UnityEngine;
 
 namespace NoMoreFishAndChips.Entities
