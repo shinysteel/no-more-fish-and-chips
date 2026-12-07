@@ -10,7 +10,6 @@ using ShinyOwl.Common.Utils;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UIElements;
-using static UnityEditor.FilePathAttribute;
 
 namespace NoMoreFishAndChips.Entities
 {
@@ -215,10 +214,10 @@ namespace NoMoreFishAndChips.Entities
 
             Vector3 direction = (_rotateTile.transform.position - _shark.transform.position);
             direction = Utils.Math.GetCardinalDirection(direction);
-            Vector3 axis = Vector3.Cross(direction, Vector3.up);
-            direction = Quaternion.AngleAxis(_settings.Pitch, axis) * direction;
+            Quaternion rotation = Quaternion.LookRotation(direction, Vector3.up);
+            rotation *= Quaternion.AngleAxis(_settings.Pitch, Vector3.right);
 
-            _shark.CharacterPhysicsLogic.Rotate(direction, _settings.RotateSpeed);
+            _shark.CharacterPhysicsLogic.Rotate(rotation, _settings.RotateSpeed);
         }
 
         private void BiteTick()

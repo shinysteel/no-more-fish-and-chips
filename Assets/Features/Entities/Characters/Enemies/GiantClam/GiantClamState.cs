@@ -95,23 +95,26 @@ namespace NoMoreFishAndChips.Entities
         {
             base.Enter();
 
-            Vector3 lookDirection = Vector3.zero;
-            Vector3 throwDirection = Vector3.zero;
+            Quaternion startRotation = Quaternion.identity;
+            Quaternion lookRotation = Quaternion.identity;
+            Quaternion throwRotation = Quaternion.identity;
 
             _sequence = Sequence.Create()
                 .ChainDelay(0.5f)
                 .ChainCallback(() =>
                 {
                     _context.Raft.Queries.TryGetClosestTile(_clam.transform.position, out RaftTile tile);
-                    lookDirection = (tile.transform.position - _clam.transform.position);
+
+                    Vector3 lookDirection = (tile.transform.position - _clam.transform.position);
                     lookDirection.y = 0f;
                     lookDirection.Normalize();
 
-                    Vector3 axis = Vector3.Cross(lookDirection, Vector3.up);
-                    throwDirection = Quaternion.AngleAxis(45f, axis) * lookDirection;
+                    startRotation = _clam.EntityPhysicsLogic.Rigidbody.rotation;
+                    lookRotation = Quaternion.LookRotation(lookDirection, Vector3.up);
+                    throwRotation = lookRotation * Quaternion.AngleAxis(-45f, Vector3.right);
                 })
-                .Chain(Tween.Custom(startValue: 0f, endValue: 1f, duration: 0.5f, onValueChange: (float value) => _clam.CharacterPhysicsLogic.Rotate(lookDirection, 1f)))
-                .Chain(Tween.Custom(startValue: 0f, endValue: 1f, duration: 0.5f, onValueChange: (float value) => _clam.CharacterPhysicsLogic.Rotate(throwDirection, 2.5f)))
+                .Chain(Tween.Custom(startValue: 0f, endValue: 1f, duration: 0.5f, onValueChange: (float value) => _clam.CharacterPhysicsLogic.Rotate(Quaternion.Slerp(startRotation, lookRotation, value))))
+                .Chain(Tween.Custom(startValue: 0f, endValue: 1f, duration: 0.5f, onValueChange: (float value) => _clam.CharacterPhysicsLogic.Rotate(Quaternion.Slerp(lookRotation, throwRotation, value))))
                 .ChainCallback(() =>
                 {
                     _cts = new CancellationTokenSource();
@@ -134,13 +137,13 @@ namespace NoMoreFishAndChips.Entities
 
                 Quaternion rotation = _clam.EntityPhysicsLogic.Rigidbody.rotation;
                 rotation *= Quaternion.AngleAxis(90f * Time.fixedDeltaTime, Vector3.right);
-                _clam.EntityPhysicsLogic.Rigidbody.MoveRotation(rotation);
+                _clam.CharacterPhysicsLogic.Rotate(rotation);
             }
 
             Vector3 direction = _clam.transform.forward;
             direction.y = 0f;
             direction.Normalize();
-            _clam.EntityPhysicsLogic.Rigidbody.MoveRotation(Quaternion.LookRotation(direction, Vector3.up));
+            _clam.CharacterPhysicsLogic.Rotate(Quaternion.LookRotation(direction, Vector3.up));
 
             _parentStateMachine.ChangeState(EGiantClamState.Await);
         }

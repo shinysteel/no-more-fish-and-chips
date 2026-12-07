@@ -119,8 +119,10 @@ namespace NoMoreFishAndChips.Entities
                 direction.y = 0f;
                 direction.Normalize();
 
+                Quaternion rotation = Quaternion.LookRotation(direction, Vector3.up);
+
                 _character.CharacterPhysicsLogic.Move(direction, _settings.MoveSpeed, _settings.MoveAcceleration);
-                _character.CharacterPhysicsLogic.Rotate(direction, _settings.RotateSpeed);
+                _character.CharacterPhysicsLogic.Rotate(rotation, _settings.RotateSpeed);
             }
         }
     }

@@ -234,7 +234,8 @@ namespace NoMoreFishAndChips.Entities
         {
             base.FixedTick();
 
-            _tentacle.CharacterPhysicsLogic.Rotate(_direction, _settings.RotateSpeed);
+            Quaternion rotation = Quaternion.LookRotation(_direction, Vector3.up);
+            _tentacle.CharacterPhysicsLogic.Rotate(rotation, _settings.RotateSpeed);
         }
 
         public override void Exit()
